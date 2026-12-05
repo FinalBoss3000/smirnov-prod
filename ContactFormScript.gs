@@ -6,7 +6,8 @@
 // 2. Run testEmail() once manually → click Allow in the permissions dialog
 // 3. Deploy → New deployment → Web app
 //    Execute as: Me  |  Who has access: Anyone
-// 4. Copy the /exec URL into ContactSection.jsx as SCRIPT_URL
+// 4. Copy the /exec URL into src/content/site.js as FORM_ENDPOINT
+// 5. After editing this file, redeploy: Deploy → Manage deployments → Edit → New version
 
 function doGet(e) {
   try {
@@ -17,10 +18,10 @@ function doGet(e) {
 
     MailApp.sendEmail({
       to: 'contactspve@gmail.com',
-      subject: 'New project inquiry from ' + name,
+      subject: 'פנייה חדשה מהאתר deymzzz prod. — ' + name,
       replyTo: email,
       body: [
-        'New message from your portfolio contact form.',
+        'פנייה חדשה מטופס יצירת הקשר באתר.',
         '',
         'Name:    ' + name,
         'Email:   ' + email,
@@ -30,7 +31,7 @@ function doGet(e) {
         message,
         '',
         '---',
-        'Sent from smirnovprod.com contact form'
+        'נשלח מטופס יצירת הקשר של deymzzz prod.'
       ].join('\n')
     });
 

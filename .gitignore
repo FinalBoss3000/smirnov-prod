@@ -5,3 +5,7 @@ dist
 dist-ssr
 *.local
 .DS_Store
+
+# local tooling output
+.playwright-mcp/
+.taste-skill/
