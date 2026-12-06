@@ -54,8 +54,8 @@ export default function PhoneFan3D({ className = '' }) {
       <img
         src="/brand/phones-still.webp"
         alt=""
-        width="1440"
-        height="279"
+        width="1425"
+        height="330"
         decoding="async"
         className={`pointer-events-none absolute inset-x-0 top-0 mx-auto w-full max-w-[1440px] object-contain object-top transition-opacity duration-500 ${
           ready ? 'opacity-0' : 'opacity-100'

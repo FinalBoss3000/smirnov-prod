@@ -159,8 +159,7 @@ export default function VideoTile({ item, label, index, onPlay, onStop, placehol
 function Cover({ num, provider, placeholder }) {
   return (
     <div className="absolute inset-0 overflow-hidden bg-[radial-gradient(120%_70%_at_50%_0%,#13232a_0%,#0b0b0c_55%,#000_100%)] transition-transform duration-500 ease-out group-hover:scale-[1.03]">
-      <div className="absolute inset-x-0 top-[38%] h-px bg-gradient-to-l from-transparent via-brand/70 to-transparent" />
-      <Star className="absolute left-1/2 top-[38%] h-16 w-16 -translate-x-1/2 -translate-y-1/2 text-white/90" />
+      <Star line className="absolute left-1/2 top-[27%] w-[190%] max-w-none -translate-x-1/2 -translate-y-1/2" />
       <span className="absolute start-4 top-4 font-display text-sm font-bold tracking-wider text-white/85">{num}</span>
       {provider && (
         <span className="absolute end-4 top-4 rounded-full border border-white/20 px-2.5 py-1 text-xs font-semibold text-white/80">

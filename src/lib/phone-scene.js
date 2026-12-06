@@ -71,23 +71,13 @@ async function screenTexture({ poster, logo }) {
       g.drawImage(l, (W - w) / 2, H * 0.27 - h / 2, w, h);
     }
   } else {
-    // the logo's line and sparkle
-    const y = H * 0.27;
-    const line = g.createLinearGradient(0, 0, W, 0);
-    line.addColorStop(0, 'rgba(0,217,255,0)');
-    line.addColorStop(0.5, 'rgba(0,217,255,0.9)');
-    line.addColorStop(1, 'rgba(0,217,255,0)');
-    g.fillStyle = line;
-    g.fillRect(0, y - 1.5, W, 3);
-    g.fillStyle = '#fff';
-    g.beginPath();
-    const r = 70;
-    g.moveTo(W / 2, y - r);
-    g.quadraticCurveTo(W / 2 + 6, y - 6, W / 2 + r, y);
-    g.quadraticCurveTo(W / 2 + 6, y + 6, W / 2, y + r);
-    g.quadraticCurveTo(W / 2 - 6, y + 6, W / 2 - r, y);
-    g.quadraticCurveTo(W / 2 - 6, y - 6, W / 2, y - r);
-    g.fill();
+    // the brand star with its line, across the screen
+    const star = await loadImage('/brand/star-line-1600.webp');
+    if (star) {
+      const w = W * 2; // the line runs past the screen edges, the star stays large
+      const h = (star.height / star.width) * w;
+      g.drawImage(star, (W - w) / 2, H * 0.27 - h / 2, w, h);
+    }
   }
 
   // reel interface: caption bars and side icons
@@ -195,8 +185,8 @@ export async function mountPhoneScene(host, { screens, motionAllowed, onReady })
     const halfV = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
     const dist = span / 2 / (halfV * camera.aspect);
     const hh = dist * halfV;
-    camera.position.set(0, 280 - hh * 0.92, dist);
-    camera.lookAt(0, 280 - hh * 0.92, 0);
+    camera.position.set(0, 280 - hh * 0.8, dist);
+    camera.lookAt(0, 280 - hh * 0.8, 0);
     camera.updateProjectionMatrix();
   }
   resize();

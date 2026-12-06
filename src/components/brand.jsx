@@ -18,15 +18,34 @@ export function Logo({ className = '', width = 480, eager = false }) {
   );
 }
 
-/* The 4-point sparkle from the logo */
-export function Star({ className = '', ...rest }) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} aria-hidden="true" focusable="false" {...rest}>
-      <path
-        fill="currentColor"
-        d="M12 0c.6 6.4 2.6 10.6 12 12-9.4 1.4-11.4 5.6-12 12-.6-6.4-2.6-10.6-12-12C9.4 10.6 11.4 6.4 12 0z"
-      />
-    </svg>
+/* The brand star (the sparkle from the logo). `line` gives the full mark with its long line. */
+export function Star({ className = '', line = false }) {
+  return line ? (
+    <img
+      src="/brand/star-line-800.webp"
+      srcSet="/brand/star-line-800.webp 800w, /brand/star-line-1600.webp 1600w"
+      sizes="(min-width: 1024px) 300px, 70vw"
+      alt=""
+      width="800"
+      height="139"
+      aria-hidden="true"
+      decoding="async"
+      className={className}
+      data-keep-color
+    />
+  ) : (
+    <img
+      src="/brand/star-mark-128.webp"
+      srcSet="/brand/star-mark-128.webp 128w, /brand/star-mark-512.webp 512w"
+      sizes="64px"
+      alt=""
+      width="128"
+      height="128"
+      aria-hidden="true"
+      decoding="async"
+      className={className}
+      data-keep-color
+    />
   );
 }
 

@@ -31,16 +31,16 @@ export default function Hero() {
   return (
     <section id="top" aria-labelledby="hero-title" className="relative flex min-h-[100svh] flex-col overflow-hidden pt-[calc(var(--nav-h)+20px)]">
       <div className="wrap flex flex-col items-center text-center">
-        <motion.h1 id="hero-title" {...enter(0)} className="badge max-w-full flex-wrap justify-center text-center">
-          <span className="dot" aria-hidden="true" />
+        {/* Main heading: hidden on screen, kept for search engines and screen readers */}
+        <h1 id="hero-title" className="sr-only">
           <BrandName /> · סרטונים קצרים לבעלי עסקים
-        </motion.h1>
+        </h1>
 
         {/* Rotating question: words blur in one by one. Screen readers get the list once. */}
         <ul className="sr-only">
           {HERO_QUESTIONS.map((q) => <li key={q}>{q}</li>)}
         </ul>
-        <div aria-hidden="true" className="mt-7 grid w-full max-w-[15em] text-[clamp(2.5rem,6.4vw,5.1rem)]">
+        <div aria-hidden="true" className="mt-4 grid w-full max-w-[15em] text-[clamp(2.5rem,6.4vw,5.1rem)]">
           {/* invisible copies reserve the tallest question's height: no jump */}
           {HERO_QUESTIONS.map((q) => (
             <p key={q} className="display invisible col-start-1 row-start-1">{q}</p>

@@ -27,7 +27,7 @@ export default function Footer() {
           />
         </picture>
         <p className="mt-5 max-w-[28em] text-[0.98rem] text-muted">
-          <strong className="font-bold text-ink">ה-zzz בלוגו הוא בשבילכם.</strong> אתם ישנים בשקט, אנחנו דואגים לתוכן.
+          <strong className="font-bold text-ink">אתם ישנים בשקט, אנחנו דואגים לתוכן.</strong>
         </p>
 
         <nav aria-label="יצירת קשר" className="mt-8">
