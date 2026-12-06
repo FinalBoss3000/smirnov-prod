@@ -17,7 +17,7 @@ export const TIKTOK_URL = '';
 
 // Google Apps Script web-app URL that emails form submissions (see ContactFormScript.gs)
 export const FORM_ENDPOINT =
-  'https://script.google.com/macros/s/AKfycbyRFVPerb5MUWeQzJiNVSb2RcFjoeWujsW7UeZ0X48ZbLy-KaVFo9gaH2P_xZIgBt2_bA/exec';
+  'https://script.google.com/macros/s/AKfycbxx2_svpDVhENyJGh-AvgqV093Jjt0Gw_IY-H1dsSkd1Q069zUSoEPBIg2YyEFx2UQPdg/exec';
 
 // ── Legal details (required by Israeli law; fill in before launch) ──
 // Shown in the privacy policy, terms and accessibility statement.
