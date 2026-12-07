@@ -1,5 +1,7 @@
-import { Plus } from 'lucide-react';
 import { FAQ } from '@/content/site';
+import { FaqAccordion } from '@/components/ui/faq-chat-accordion';
+
+const ITEMS = FAQ.map((f, n) => ({ id: n + 1, question: f.q, answer: f.a }));
 
 export default function Faq() {
   return (
@@ -15,17 +17,7 @@ export default function Faq() {
           </h2>
         </div>
 
-        <div className="mt-12 border-t border-line">
-          {FAQ.map((f) => (
-            <details key={f.q} className="group border-b border-line">
-              <summary className="flex min-h-[68px] cursor-pointer list-none items-center justify-between gap-6 py-4 text-[1.15rem] font-bold transition-colors hover:text-[#007a8f] [&::-webkit-details-marker]:hidden">
-                <span>{f.q}</span>
-                <Plus className="h-5 w-5 shrink-0 transition-transform duration-300 group-open:rotate-45" aria-hidden="true" />
-              </summary>
-              <p className="max-w-[46em] pb-6 text-[1.05rem] leading-relaxed text-muted">{f.a}</p>
-            </details>
-          ))}
-        </div>
+        <FaqAccordion data={ITEMS} className="mt-10 px-0" />
 
         <p className="mt-8 text-center text-muted">
           לא מצאתם תשובה?{' '}

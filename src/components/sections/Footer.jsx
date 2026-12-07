@@ -1,6 +1,6 @@
-import { CONTACT_EMAIL, INSTAGRAM_URL, TIKTOK_URL, whatsappHref } from '@/content/site';
+import { INSTAGRAM_URL, TIKTOK_URL } from '@/content/site';
 import { useSite } from '@/lib/site-state';
-import { BrandName, whatsappLinkProps } from '../brand';
+import { BrandName } from '../brand';
 
 export default function Footer() {
   const { openLegal, openConsentSettings } = useSite();
@@ -30,10 +30,10 @@ export default function Footer() {
           <strong className="font-bold text-ink">אתם ישנים בשקט, אנחנו דואגים לתוכן.</strong>
         </p>
 
-        <nav aria-label="יצירת קשר" className="mt-8">
+        {/* WhatsApp and email are not repeated here: they are in the contact form section */}
+        {(INSTAGRAM_URL || TIKTOK_URL) && (
+        <nav aria-label="רשתות חברתיות" className="mt-8">
           <ul className="flex flex-wrap items-center justify-center gap-x-6">
-            <li><a {...whatsappLinkProps(whatsappHref())} className="footer-link">וואטסאפ</a></li>
-            <li><a href={`mailto:${CONTACT_EMAIL}`} className="footer-link" dir="ltr">{CONTACT_EMAIL}</a></li>
             {INSTAGRAM_URL && (
               <li><a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="footer-link">Instagram<span className="sr-only"> (נפתח בחלון חדש)</span></a></li>
             )}
@@ -42,8 +42,9 @@ export default function Footer() {
             )}
           </ul>
         </nav>
+        )}
 
-        <nav aria-label="מידע משפטי" className="mt-2">
+        <nav aria-label="מידע משפטי" className="mt-8">
           <ul className="flex flex-wrap items-center justify-center gap-x-6">
             {legal.map(([k, label]) => (
               <li key={k}>
