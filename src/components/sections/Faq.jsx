@@ -1,7 +1,7 @@
 import { FAQ } from '@/content/site';
-import { FaqAccordion } from '@/components/ui/faq-chat-accordion';
+import PxAccordion from '@/components/ui/px-accordion';
 
-const ITEMS = FAQ.map((f, n) => ({ id: n + 1, question: f.q, answer: f.a }));
+const ITEMS = FAQ.map((f) => ({ title: f.q, content: f.a }));
 
 export default function Faq() {
   return (
@@ -17,7 +17,7 @@ export default function Faq() {
           </h2>
         </div>
 
-        <FaqAccordion data={ITEMS} className="mt-10 px-0" />
+        <PxAccordion items={ITEMS} defaultValue={[ITEMS[0].title]} className="mt-10" />
 
         <p className="mt-8 text-center text-muted">
           לא מצאתם תשובה?{' '}
