@@ -5,6 +5,7 @@ import { HERO_QUESTIONS, whatsappHref } from '@/content/site';
 import { useSite } from '@/lib/site-state';
 import { BrandName, WhatsAppIcon, whatsappLinkProps } from '../brand';
 import PhoneFan3D from '../PhoneFan3D';
+import PixelField from '../ui/pixel-field';
 
 const INTERVAL = 4500; // ms per question
 const EASE = [0.16, 1, 0.3, 1];
@@ -30,7 +31,12 @@ export default function Hero() {
 
   return (
     <section id="top" aria-labelledby="hero-title" className="relative flex min-h-[100svh] flex-col overflow-hidden pt-[calc(var(--nav-h)+20px)]">
-      <div className="wrap flex flex-col items-center text-center">
+      {/* Pixel plus-sign field: folds into cyan minus signs around the pointer */}
+      <PixelField
+        animate={motionAllowed}
+        className="absolute inset-0 z-0 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_38%,rgba(0,0,0,.35),#000_75%)]"
+      />
+      <div className="wrap relative z-[1] flex flex-col items-center text-center">
         {/* Main heading: hidden on screen, kept for search engines and screen readers */}
         <h1 id="hero-title" className="sr-only">
           <BrandName /> · סרטונים קצרים לבעלי עסקים
