@@ -1,6 +1,42 @@
 import { INSTAGRAM_URL, TIKTOK_URL } from '@/content/site';
 import { useSite } from '@/lib/site-state';
+import { motion, useMotionValue, useTransform } from 'framer-motion';
 import { BrandName } from '../brand';
+
+/** The holographic logo as a sticker: drag it anywhere, let go and it springs back as if on a string. */
+function LogoSticker() {
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  // tilts with the pull, like a sticker hanging from its string
+  const rotate = useTransform(x, [-300, 300], [-14, 14]);
+  return (
+    <motion.div
+      drag
+      dragSnapToOrigin
+      dragElastic={1}
+      dragMomentum
+      dragTransition={{ bounceStiffness: 320, bounceDamping: 9 }}
+      whileHover={{ scale: 1.03 }}
+      whileDrag={{ scale: 1.08, cursor: 'grabbing' }}
+      style={{ x, y, rotate }}
+      className="relative z-10 cursor-grab touch-none select-none"
+    >
+      <picture>
+        <source srcSet="/brand/logo-holo-720.webp" type="image/webp" />
+        <img
+          src="/brand/logo-holo-720.png"
+          alt=""
+          width="720"
+          height="301"
+          decoding="async"
+          draggable={false}
+          data-keep-color
+          className="holo pointer-events-none w-[200px] drop-shadow-[0_10px_18px_rgba(0,0,0,.12)]"
+        />
+      </picture>
+    </motion.div>
+  );
+}
 
 export default function Footer() {
   const { openLegal, openConsentSettings } = useSite();
@@ -14,18 +50,7 @@ export default function Footer() {
   return (
     <footer className="pb-28 pt-12 md:pb-14">
       <div className="wrap flex flex-col items-center text-center">
-        <picture>
-          <source srcSet="/brand/logo-holo-720.webp" type="image/webp" />
-          <img
-            src="/brand/logo-holo-720.png"
-            alt=""
-            width="720"
-            height="301"
-            decoding="async"
-            data-keep-color
-            className="holo w-[200px]"
-          />
-        </picture>
+        <LogoSticker />
         <p className="mt-5 max-w-[28em] text-[0.98rem] text-muted">
           <strong className="font-bold text-ink">אתם ישנים בשקט, אנחנו דואגים לתוכן.</strong>
         </p>
