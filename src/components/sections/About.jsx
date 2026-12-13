@@ -64,7 +64,7 @@ export default function About() {
       <div className="wrap">
         <div className="mx-auto max-w-[860px] text-center">
           <h2 id="about-title" className="section-title">
-            סרטון קצר. <span className="mark">כל מה שמסביב,</span> עלינו.
+            העסק שלך <span className="mark">ראוי ליותר</span>
           </h2>
           <p className="lead mx-auto mt-6 max-w-[36em]">
             <BrandName /> יוצרים סרטונים קצרים לבעלי עסקים בכל רמה ולכל צורך, מתוכן אורגני ועד מודעות ממומנות.
