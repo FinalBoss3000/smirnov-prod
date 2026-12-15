@@ -22,38 +22,59 @@ function PhoneShot({ name, alt }) {
   );
 }
 const ProfilePhone = () => <PhoneShot name="profile" alt="דוגמה לעמוד אינסטגרם עסקי מעוצב, עם היילייטס וסרטונים בפיד" />;
-const AdPhone = () => <PhoneShot name="ad" alt="דוגמה למודעה ממומנת בפורמט רילס, עם הוק בראש הסרטון וכפתור שליחת הודעה" />;
+const AdPhone = () => <PhoneShot name="ad" alt="דוגמה לשיחה: בעל עסק כותב שהוא משלם על מודעות ומקבל לייקים ולא לקוחות, ואנחנו עונים עם מודעה חדשה שעוצרת גלילה" />;
 
 const STATEMENT =
   'אתם ממשיכים לנהל את העסק. אנחנו דואגים לרעיון, לתסריט, לצילום, לעריכה, לטקסט על המסך ולעמוד שבו הכל נראה. מעסק שנפתח החודש ועד מותג עם מחלקת שיווק.';
 
+// Each card: the client's problem in their own words, then how we solve it.
 const CARDS = [
   {
     icon: Users,
-    eyebrow: 'תוכן אורגני',
-    title: 'קהל שמכיר אתכם וחוזר.',
-    points: ['רילס, טיקטוק ושורטס בפורמט אנכי', 'סדרות תוכן קבועות, לא סרטון חד-פעמי', 'שדרוג עמוד האינסטגרם: ביו, היילייטס וסדר בפיד'],
+    eyebrow: 'תוכן אורגני ועמוד אינסטגרם',
+    problem: 'נכנסים לאינסטגרם שלי ויוצאים אחרי שתי שניות.',
+    title: 'עמוד שגורם להם להישאר, לעקוב ולחזור.',
+    points: [
+      'ביו והיילייטס שמסבירים מה אתם תוך שנייה',
+      'סדרות תוכן קבועות שבונות קהל, לא סרטון חד-פעמי',
+      'רילס, טיקטוק ושורטס שמראים את העסק כמו שהוא באמת',
+    ],
     Mock: ProfilePhone,
   },
   {
     icon: Megaphone,
     eyebrow: 'מודעות ממומנות',
-    title: 'סרטון שעוצר גלילה ומביא פניות.',
-    points: ['הוק שתופס מהשנייה הראשונה', 'מסר אחד ברור בכל מודעה', 'קריאה לפעולה שמובילה לפנייה'],
+    problem: 'אני משלם על מודעות ומקבל לייקים, לא לקוחות.',
+    title: 'מודעה שעוצרת גלילה ומביאה הודעות.',
+    points: [
+      'הוק שתופס בשנייה הראשונה, לפני שממשיכים לגלול',
+      'מסר אחד ברור בכל מודעה, בלי לבלבל את הצופה',
+      'קריאה לפעולה שהופכת צפייה לפנייה',
+    ],
     Mock: AdPhone,
   },
   {
     icon: Clapperboard,
-    eyebrow: 'תסריט וצילום',
-    title: 'יודעים מה מצלמים לפני שמדליקים מצלמה.',
-    points: ['רעיונות ותסריטים שנכתבים בשבילכם', 'יום צילום עם רשימת שוטים מוכנה מראש', 'עזרה בצילום, וגם עבודה עם חומרים שכבר יש לכם'],
+    eyebrow: 'רעיונות, תסריט וצילום',
+    problem: 'יש לי מצלמה בטלפון, אבל אין לי מושג מה לצלם.',
+    title: 'מגיעים לצילום עם תוכנית, לא עם לחץ.',
+    points: [
+      'רעיונות ותסריטים שנכתבים בשבילכם',
+      'רשימת שוטים מוכנה לפני יום הצילום',
+      'עזרה בצילום, או עבודה עם מה שכבר צילמתם',
+    ],
     Mock: ScriptMock,
   },
   {
     icon: Scissors,
     eyebrow: 'עריכה וכל הפרטים הקטנים',
-    title: 'מה שאף אחד לא רואה, עד שהוא חסר.',
-    points: ['עריכה בקצב של הרשתות', 'כתוביות, מוזיקה וצבע', 'קופי לכיתוב ולטקסט על המסך'],
+    problem: 'צילמתי, אבל הסרטון יוצא חובבני ואין לי זמן לערוך.',
+    title: 'סרטון מוכן לעלות, בלי שתיגעו בעריכה.',
+    points: [
+      'עריכה בקצב שמחזיק את הצופה עד הסוף',
+      'כתוביות, מוזיקה וצבע שהופכים צילום רגיל לסרטון של מותג',
+      'טקסט על המסך שגורם לצופה לשלוח לכם הודעה',
+    ],
     Mock: TimelineMock,
   },
 ];
@@ -73,13 +94,17 @@ export default function About() {
         </div>
 
         <ul className="mt-16 grid gap-4 md:grid-cols-2 md:gap-5">
-          {CARDS.map(({ icon: Icon, eyebrow, title, points, Mock }) => (
+          {CARDS.map(({ icon: Icon, eyebrow, problem, title, points, Mock }) => (
             <li key={eyebrow} className="card flex flex-col overflow-hidden p-7 md:p-9">
               <span className="icon-chip">
                 <Icon className="h-5 w-5" aria-hidden="true" />
               </span>
               <p className="mt-5 text-[1.05rem] font-bold text-[#007a8f]">{eyebrow}</p>
-              <h3 className="mt-1 text-[1.7rem] font-extrabold leading-tight tracking-[-0.03em]">{title}</h3>
+              {/* the client's problem, as a message they might send us */}
+              <p className="mt-4 self-start rounded-[18px] rounded-ss-[6px] bg-paper px-4 py-2.5 text-[1rem] leading-snug text-[#474747]">
+                <span className="sr-only">הבעיה: </span>״{problem}״
+              </p>
+              <h3 className="mt-4 text-[1.7rem] font-extrabold leading-tight tracking-[-0.03em]">{title}</h3>
               <ul className="mt-5 space-y-2.5">
                 {points.map((p) => (
                   <li key={p} className="flex gap-3 text-[1.02rem] text-[#2b2b2b]">
