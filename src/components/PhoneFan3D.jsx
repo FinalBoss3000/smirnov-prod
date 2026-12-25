@@ -23,26 +23,30 @@ function webglAvailable() {
   }
 }
 
-/** The hero's 3D phones. Shows a still picture until (or instead of) the live scene. */
+/** The hero's 3D phones. The still picture shows only when the live scene cannot run. */
 export default function PhoneFan3D({ className = '' }) {
   const { motionAllowed } = useSite();
   const host = useRef(null);
-  const [ready, setReady] = useState(false);
+  const [fallback, setFallback] = useState(false);
 
   useEffect(() => {
-    if (!host.current || !webglAvailable()) return;
+    if (!host.current) return;
+    if (!webglAvailable()) {
+      setFallback(true);
+      return;
+    }
     let dispose;
     let cancelled = false;
-    setReady(false);
     import('@/lib/phone-scene.js')
-      .then(({ mountPhoneScene }) =>
-        mountPhoneScene(host.current, { screens: SCREENS, motionAllowed, onReady: () => !cancelled && setReady(true) })
-      )
+      .then(({ mountPhoneScene }) => mountPhoneScene(host.current, { screens: SCREENS, motionAllowed }))
       .then((d) => {
         if (cancelled) d?.();
         else dispose = d;
       })
-      .catch((err) => console.warn('3D phones unavailable, showing the still picture', err));
+      .catch((err) => {
+        console.warn('3D phones unavailable, showing the still picture', err);
+        if (!cancelled) setFallback(true);
+      });
     return () => {
       cancelled = true;
       dispose?.();
@@ -51,16 +55,16 @@ export default function PhoneFan3D({ className = '' }) {
 
   return (
     <div ref={host} aria-hidden="true" className={`relative ${className}`}>
-      <img
-        src="/brand/phones-still.webp"
-        alt=""
-        width="1425"
-        height="330"
-        decoding="async"
-        className={`pointer-events-none absolute inset-x-0 top-0 mx-auto w-full max-w-[1440px] object-contain object-top transition-opacity duration-500 ${
-          ready ? 'opacity-0' : 'opacity-100'
-        }`}
-      />
+      {fallback && (
+        <img
+          src="/brand/phones-still.webp"
+          alt=""
+          width="1425"
+          height="330"
+          decoding="async"
+          className="pointer-events-none absolute inset-x-0 top-0 mx-auto w-full max-w-[1440px] object-contain object-top"
+        />
+      )}
     </div>
   );
 }

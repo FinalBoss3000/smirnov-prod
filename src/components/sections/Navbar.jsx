@@ -89,8 +89,8 @@ export default function Navbar() {
           <Logo className="h-8 w-auto sm:h-9" width={120} eager />
         </a>
 
-        <nav aria-label={t('ניווט ראשי', 'Main navigation')} className="hidden md:block">
-          <ul className="flex items-center gap-1">
+        <nav aria-label={t('ניווט ראשי', 'Main navigation')} className="hidden flex-1 md:block">
+          <ul className="flex items-center justify-evenly gap-1">
             {LINKS.map((l) => (
               <li key={l.href}>
                 <a
