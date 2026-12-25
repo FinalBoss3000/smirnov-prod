@@ -1,4 +1,5 @@
 import { BRAND, BRAND_HE } from '@/content/site';
+import { useSite } from '@/lib/site-state';
 
 export function Logo({ className = '', width = 480, eager = false }) {
   return (
@@ -64,8 +65,12 @@ export function whatsappLinkProps(href) {
   return isMobile ? { href } : { href, target: '_blank', rel: 'noopener noreferrer' };
 }
 
-/* The brand name inside Hebrew text: isolated as LTR so the final "." stays after "prod" */
-/** The business name inside Hebrew text (the logo keeps the Latin "deymzzz prod."). */
+/** The business name inside running text: Hebrew on the Hebrew site, Latin on the English one. */
 export function BrandName() {
-  return <span className="whitespace-nowrap">{BRAND_HE}</span>;
+  const { lang } = useSite();
+  return lang === 'en' ? (
+    <bdi dir="ltr" className="whitespace-nowrap">{BRAND}</bdi>
+  ) : (
+    <span className="whitespace-nowrap">{BRAND_HE}</span>
+  );
 }

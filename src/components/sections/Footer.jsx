@@ -39,37 +39,40 @@ function LogoSticker() {
 }
 
 export default function Footer() {
-  const { openLegal, openConsentSettings } = useSite();
+  const { openLegal, openConsentSettings, t } = useSite();
   const legal = [
-    ['privacy', 'מדיניות פרטיות'],
-    ['cookies', 'מדיניות עוגיות'],
-    ['accessibility', 'הצהרת נגישות'],
-    ['terms', 'תנאי שימוש'],
+    ['privacy', t('מדיניות פרטיות', 'Privacy policy')],
+    ['cookies', t('מדיניות עוגיות', 'Cookie policy')],
+    ['accessibility', t('הצהרת נגישות', 'Accessibility statement')],
+    ['terms', t('תנאי שימוש', 'Terms of use')],
   ];
+  const newWindow = t(' (נפתח בחלון חדש)', ' (opens in a new window)');
 
   return (
     <footer className="pb-28 pt-12 md:pb-14">
       <div className="wrap flex flex-col items-center text-center">
         <LogoSticker />
         <p className="mt-5 max-w-[28em] text-[0.98rem] text-muted">
-          <strong className="font-bold text-ink">אתם ישנים בשקט, אנחנו דואגים לתוכן.</strong>
+          <strong className="font-bold text-ink">
+            {t('אתם ישנים בשקט, אנחנו דואגים לתוכן.', 'You sleep easy. We take care of the content.')}
+          </strong>
         </p>
 
         {/* WhatsApp and email are not repeated here: they are in the contact form section */}
         {(INSTAGRAM_URL || TIKTOK_URL) && (
-        <nav aria-label="רשתות חברתיות" className="mt-8">
+        <nav aria-label={t('רשתות חברתיות', 'Social media')} className="mt-8">
           <ul className="flex flex-wrap items-center justify-center gap-x-6">
             {INSTAGRAM_URL && (
-              <li><a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="footer-link">Instagram<span className="sr-only"> (נפתח בחלון חדש)</span></a></li>
+              <li><a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="footer-link">Instagram<span className="sr-only">{newWindow}</span></a></li>
             )}
             {TIKTOK_URL && (
-              <li><a href={TIKTOK_URL} target="_blank" rel="noopener noreferrer" className="footer-link">TikTok<span className="sr-only"> (נפתח בחלון חדש)</span></a></li>
+              <li><a href={TIKTOK_URL} target="_blank" rel="noopener noreferrer" className="footer-link">TikTok<span className="sr-only">{newWindow}</span></a></li>
             )}
           </ul>
         </nav>
         )}
 
-        <nav aria-label="מידע משפטי" className="mt-8">
+        <nav aria-label={t('מידע משפטי', 'Legal')} className="mt-8">
           <ul className="flex flex-wrap items-center justify-center gap-x-6">
             {legal.map(([k, label]) => (
               <li key={k}>
@@ -77,13 +80,13 @@ export default function Footer() {
               </li>
             ))}
             <li>
-              <button type="button" onClick={openConsentSettings} className="footer-link">הגדרות עוגיות</button>
+              <button type="button" onClick={openConsentSettings} className="footer-link">{t('הגדרות עוגיות', 'Cookie settings')}</button>
             </li>
           </ul>
         </nav>
 
         <p className="mt-6 text-sm text-muted">
-          © {new Date().getFullYear()} <BrandName /> כל הזכויות שמורות.
+          © {new Date().getFullYear()} <BrandName /> {t('כל הזכויות שמורות.', 'All rights reserved.')}
         </p>
       </div>
     </footer>

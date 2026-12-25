@@ -12,7 +12,7 @@ import { Star } from './brand';
  */
 export default function VideoTile({ item, label, index, onPlay, onStop, placeholder = false }) {
   const video = parseVideo(item?.url);
-  const { mediaAllowed, saveConsent, openLegal } = useSite();
+  const { mediaAllowed, saveConsent, openLegal, t } = useSite();
   const [state, setState] = useState('idle'); // idle | ask | playing
   const videoRef = useRef(null);
 
@@ -78,7 +78,9 @@ export default function VideoTile({ item, label, index, onPlay, onStop, placehol
               className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
             />
           )}
-          {!item?.poster && video?.kind !== 'file' && <Cover num={num} provider={video?.providerName} placeholder={placeholder} />}
+          {!item?.poster && video?.kind !== 'file' && (
+            <Cover num={num} provider={video?.providerName} placeholder={placeholder && t('כאן תופיע המלצה', 'A testimonial will appear here')} />
+          )}
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
 
           {state === 'idle' && (
@@ -87,7 +89,7 @@ export default function VideoTile({ item, label, index, onPlay, onStop, placehol
               onClick={start}
               disabled={!video}
               className="absolute inset-0 flex items-center justify-center rounded-[24px] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-brand disabled:cursor-default"
-              aria-label={placeholder ? label : `הפעלת הסרטון: ${label}`}
+              aria-label={placeholder ? label : t(`הפעלת הסרטון: ${label}`, `Play video: ${label}`)}
             >
               {video && (
                 <span className="flex h-16 w-16 items-center justify-center rounded-full bg-brand text-black shadow-[0_10px_40px_-8px_rgba(0,217,255,0.7)] transition-transform duration-300 ease-out group-hover:scale-110">
@@ -107,17 +109,20 @@ export default function VideoTile({ item, label, index, onPlay, onStop, placehol
       {state === 'ask' && (
         <div
           role="group"
-          aria-label="אישור טעינת תוכן חיצוני"
+          aria-label={t('אישור טעינת תוכן חיצוני', 'Permission to load external content')}
           className="absolute inset-0 z-10 flex flex-col justify-center gap-3 bg-black/90 p-5 text-center"
         >
           <p className="text-[0.95rem] leading-relaxed text-white">
-            הסרטון מתארח ב-{video.providerName}. הצגתו תטען תוכן מהשירות, שעשוי לשמור עוגיות.{' '}
+            {t(
+              `הסרטון מתארח ב-${video.providerName}. הצגתו תטען תוכן מהשירות, שעשוי לשמור עוגיות.`,
+              `This video is hosted on ${video.providerName}. Showing it loads content from that service, which may set cookies.`
+            )}{' '}
             <button type="button" className="underline underline-offset-4" onClick={() => openLegal('cookies')}>
-              מדיניות העוגיות
+              {t('מדיניות העוגיות', 'Cookie policy')}
             </button>
           </p>
           <button type="button" className="btn btn-primary min-h-[44px] w-full px-4 text-[0.95rem]" onClick={() => setState('playing')}>
-            הצגת הסרטון
+            {t('הצגת הסרטון', 'Show video')}
           </button>
           <button
             type="button"
@@ -127,7 +132,7 @@ export default function VideoTile({ item, label, index, onPlay, onStop, placehol
               setState('playing');
             }}
           >
-            אישור לכל הסרטונים
+            {t('אישור לכל הסרטונים', 'Allow all videos')}
           </button>
           <a
             href={item.url}
@@ -135,8 +140,8 @@ export default function VideoTile({ item, label, index, onPlay, onStop, placehol
             rel="noopener noreferrer"
             className="inline-flex min-h-[44px] items-center justify-center text-[0.95rem] text-white/80 underline underline-offset-4 hover:text-white"
           >
-            צפייה ישירות ב-{video.providerName}
-            <span className="sr-only"> (נפתח בחלון חדש)</span>
+            {t(`צפייה ישירות ב-${video.providerName}`, `Watch on ${video.providerName}`)}
+            <span className="sr-only">{t(' (נפתח בחלון חדש)', ' (opens in a new window)')}</span>
           </a>
         </div>
       )}
@@ -147,7 +152,7 @@ export default function VideoTile({ item, label, index, onPlay, onStop, placehol
           type="button"
           onClick={() => setState('idle')}
           className="absolute end-3 top-3 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-black/70 text-white backdrop-blur transition-colors hover:bg-black"
-          aria-label={`סגירת הסרטון: ${label}`}
+          aria-label={t(`סגירת הסרטון: ${label}`, `Close video: ${label}`)}
         >
           <X className="h-5 w-5" aria-hidden="true" />
         </button>
@@ -167,7 +172,7 @@ function Cover({ num, provider, placeholder }) {
         </span>
       )}
       {placeholder && (
-        <span className="absolute inset-x-4 top-[52%] text-center text-sm text-white/60">כאן תופיע המלצה</span>
+        <span className="absolute inset-x-4 top-[52%] text-center text-sm text-white/60">{placeholder}</span>
       )}
     </div>
   );

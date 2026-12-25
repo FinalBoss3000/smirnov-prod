@@ -7,10 +7,12 @@ import { ScriptMock, TimelineMock } from '../mocks';
 
 /* A finished phone picture (mockups-design.com iPhone 16 mockup, flattened with our screen) */
 function PhoneShot({ name, alt }) {
+  const { lang } = useSite();
+  const file = lang === 'en' ? `${name}-en` : name; // the English site shows English screens
   return (
     <img
-      src={`/brand/phone-${name}-720.webp`}
-      srcSet={`/brand/phone-${name}-440.webp 440w, /brand/phone-${name}-720.webp 720w`}
+      src={`/brand/phone-${file}-720.webp`}
+      srcSet={`/brand/phone-${file}-440.webp 440w, /brand/phone-${file}-720.webp 720w`}
       sizes="(min-width: 768px) 260px, 60vw"
       alt={alt}
       width="720"
@@ -21,14 +23,38 @@ function PhoneShot({ name, alt }) {
     />
   );
 }
-const ProfilePhone = () => <PhoneShot name="profile" alt="דוגמה לעמוד אינסטגרם עסקי מעוצב, עם היילייטס וסרטונים בפיד" />;
-const AdPhone = () => <PhoneShot name="ad" alt="דוגמה לשיחה: בעל עסק כותב שהוא משלם על מודעות ומקבל לייקים ולא לקוחות, ואנחנו עונים עם מודעה חדשה שעוצרת גלילה" />;
+function ProfilePhone() {
+  const { t } = useSite();
+  return (
+    <PhoneShot
+      name="profile"
+      alt={t(
+        'דוגמה לעמוד אינסטגרם עסקי מעוצב, עם היילייטס וסרטונים בפיד',
+        'Example of a designed business Instagram profile, with highlights and videos in the feed'
+      )}
+    />
+  );
+}
+function AdPhone() {
+  const { t } = useSite();
+  return (
+    <PhoneShot
+      name="ad"
+      alt={t(
+        'דוגמה לשיחה: בעל עסק כותב שהוא משלם על מודעות ומקבל לייקים ולא לקוחות, ואנחנו עונים עם מודעה חדשה שעוצרת גלילה',
+        "Example chat: a business owner writes that they pay for ads and get likes, not customers, and we reply with a new ad that stops the scroll"
+      )}
+    />
+  );
+}
 
-const STATEMENT =
-  'רעיון, תסריט, צילום ועריכה: הכל עלינו. אתם רק ממשיכים לנהל את העסק.';
+const STATEMENT = {
+  he: 'רעיון, תסריט, צילום ועריכה: הכל עלינו. אתם רק ממשיכים לנהל את העסק.',
+  en: 'Idea, script, filming and editing: we handle it all. You just keep running your business.',
+};
 
 // Each card: the client's problem in their own words, then how we solve it.
-const CARDS = [
+const CARDS_HE = [
   {
     icon: Users,
     eyebrow: 'תוכן אורגני ועמוד אינסטגרם',
@@ -79,18 +105,75 @@ const CARDS = [
   },
 ];
 
+const CARDS_EN = [
+  {
+    icon: Users,
+    eyebrow: 'Organic content & Instagram profile',
+    problem: 'People land on my Instagram and leave after two seconds.',
+    title: 'A profile that makes them stay, follow and come back.',
+    points: [
+      'A bio and highlights that explain what you do in a second',
+      'Ongoing content series that build an audience, not one-off videos',
+      'Reels, TikToks and Shorts that show your business as it really is',
+    ],
+    Mock: ProfilePhone,
+  },
+  {
+    icon: Megaphone,
+    eyebrow: 'Paid ads',
+    problem: 'I pay for ads and get likes, not customers.',
+    title: 'Ads that stop the scroll and bring in messages.',
+    points: [
+      'A hook that grabs them in the first second, before they scroll on',
+      'One clear message per ad, nothing to confuse the viewer',
+      'A call to action that turns views into leads',
+    ],
+    Mock: AdPhone,
+  },
+  {
+    icon: Clapperboard,
+    eyebrow: 'Ideas, scripts & filming',
+    problem: 'I have a camera on my phone, but no idea what to film.',
+    title: 'Show up to the shoot with a plan, not with stress.',
+    points: [
+      'Ideas and scripts written for you',
+      'A shot list ready before shoot day',
+      "Help on set, or we work with what you've already filmed",
+    ],
+    Mock: ScriptMock,
+  },
+  {
+    icon: Scissors,
+    eyebrow: 'Premium editing',
+    problem: 'My service is high-end, but my videos look cheap.',
+    title: 'Videos that look expensive, so your prices feel justified.',
+    points: [
+      'Stand out in the feed, even when everyone else looks the same',
+      'People recognise you in the first second, before they see your name',
+      'Clients who trust you before the first call',
+    ],
+    Mock: TimelineMock,
+  },
+];
+
 export default function About() {
+  const { lang, t } = useSite();
+  const CARDS = lang === 'en' ? CARDS_EN : CARDS_HE;
   return (
     <section id="about" aria-labelledby="about-title" className="py-24 md:py-32">
       <div className="wrap">
         <div className="mx-auto max-w-[860px] text-center">
           <h2 id="about-title" className="section-title">
-            העסק שלך <span className="mark">ראוי ליותר</span>
+            {t('העסק שלך', 'Your business')} <span className="mark">{t('ראוי ליותר', 'deserves more')}</span>
           </h2>
           <p className="lead mx-auto mt-6 max-w-[36em]">
-            <BrandName /> יוצרים סרטונים קצרים לבעלי עסקים מכל תחום ובכל שלב: מתוכן אורגני שבונה קהל ועד מודעות ממומנות שמביאות לקוחות.
+            <BrandName />{' '}
+            {t(
+              'יוצרים סרטונים קצרים לבעלי עסקים מכל תחום ובכל שלב: מתוכן אורגני שבונה קהל ועד מודעות ממומנות שמביאות לקוחות.',
+              'creates short-form videos for business owners in every industry and at every stage: from organic content that builds an audience to paid ads that bring in customers.'
+            )}
           </p>
-          <ScrollStatement text={STATEMENT} />
+          <ScrollStatement key={lang} text={STATEMENT[lang]} />
         </div>
 
         <ul className="mt-16 grid gap-4 md:grid-cols-2 md:gap-5">
@@ -102,7 +185,8 @@ export default function About() {
               <p className="mt-5 text-[1.05rem] font-bold text-[#007a8f]">{eyebrow}</p>
               {/* the client's problem, as a message they might send us */}
               <p className="mt-4 self-start rounded-[18px] rounded-ss-[6px] bg-paper px-4 py-2.5 text-[1rem] leading-snug text-[#474747]">
-                <span className="sr-only">הבעיה: </span>״{problem}״
+                <span className="sr-only">{t('הבעיה: ', 'The problem: ')}</span>
+                {t(`״${problem}״`, `“${problem}”`)}
               </p>
               <h3 className="mt-4 text-[1.7rem] font-extrabold leading-tight tracking-[-0.03em]">{title}</h3>
               <ul className="mt-5 space-y-2.5">
@@ -126,16 +210,20 @@ export default function About() {
 
 /* Words go from grey to black as the paragraph scrolls through the screen */
 function ScrollStatement({ text }) {
-  const { motionAllowed } = useSite();
+  const { motionAllowed, lang } = useSite();
+  // one line from tablet width up: the font shrinks with the screen (the English line is longer)
+  const cls = `mx-auto mt-12 max-w-[30em] text-[clamp(1.4rem,2.6vw,2rem)] font-bold leading-snug tracking-[-0.02em] md:max-w-none md:whitespace-nowrap ${
+    lang === 'en' ? 'md:text-[min(1.45rem,calc((100vw_-_64px)/38))]' : 'md:text-[min(1.75rem,calc((100vw_-_64px)/31))]'
+  }`;
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.9', 'end 0.5'] });
   const words = text.split(' ');
 
   if (!motionAllowed) {
-    return <p ref={ref} className="mx-auto mt-12 max-w-[30em] text-[clamp(1.4rem,2.6vw,2rem)] font-bold md:max-w-none md:whitespace-nowrap md:text-[min(1.75rem,calc((100vw_-_64px)/31))] leading-snug tracking-[-0.02em]">{text}</p>;
+    return <p ref={ref} className={cls}>{text}</p>;
   }
   return (
-    <p ref={ref} className="mx-auto mt-12 max-w-[30em] text-[clamp(1.4rem,2.6vw,2rem)] font-bold md:max-w-none md:whitespace-nowrap md:text-[min(1.75rem,calc((100vw_-_64px)/31))] leading-snug tracking-[-0.02em]">
+    <p ref={ref} className={cls}>
       <span className="sr-only">{text}</span>
       <span aria-hidden="true">
         {words.map((w, n) => (

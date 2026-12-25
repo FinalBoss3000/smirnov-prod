@@ -3,7 +3,7 @@ import { useSite } from '@/lib/site-state';
 import Sheet from './Sheet';
 
 export default function CookieConsent() {
-  const { consent, saveConsent, consentPanel, openConsentSettings, closeConsentSettings, openLegal } = useSite();
+  const { consent, saveConsent, consentPanel, openConsentSettings, closeConsentSettings, openLegal, t } = useSite();
   const bar = useRef(null);
   const showBar = !consent && !consentPanel;
   const [media, setMedia] = useState(!!consent?.media);
@@ -31,25 +31,28 @@ export default function CookieConsent() {
         <div
           ref={bar}
           role="region"
-          aria-label="הודעה על שימוש בעוגיות"
+          aria-label={t('הודעה על שימוש בעוגיות', 'Cookie notice')}
           className="fixed inset-x-3 bottom-[calc(12px+env(safe-area-inset-bottom))] z-[70] mx-auto max-w-[920px] rounded-[var(--radius-sm)] border border-line bg-white shadow-lift"
         >
           <div className="flex flex-col gap-3 p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
             <p className="text-[0.95rem] leading-relaxed text-[#2b2b2b]">
-              האתר שומר בדפדפן רק את הבחירות שלכם. סרטונים מרשתות חברתיות נטענים רק באישורכם, כי הם עשויים לשמור עוגיות. אין באתר כלי מעקב או פרסום.{' '}
+              {t(
+                'האתר שומר בדפדפן רק את הבחירות שלכם. סרטונים מרשתות חברתיות נטענים רק באישורכם, כי הם עשויים לשמור עוגיות. אין באתר כלי מעקב או פרסום.',
+                'This site only saves your choices in your browser. Videos from social networks load only with your permission, because they may set cookies. There are no tracking or advertising tools on this site.'
+              )}{' '}
               <button type="button" onClick={() => openLegal('cookies')} className="inline-flex min-h-[44px] items-center font-bold text-ink underline underline-offset-4">
-                מדיניות העוגיות
+                {t('מדיניות העוגיות', 'Cookie policy')}
               </button>
             </p>
             <div className="grid shrink-0 grid-cols-3 gap-2 sm:flex">
               <button type="button" onClick={() => saveConsent(true)} className="btn btn-primary min-h-[44px] px-3 text-[0.95rem] sm:px-5">
-                אישור הכל
+                {t('אישור הכל', 'Accept all')}
               </button>
               <button type="button" onClick={() => saveConsent(false)} className="btn btn-ghost min-h-[44px] px-3 text-[0.95rem] sm:px-5">
-                רק הכרחי
+                {t('רק הכרחי', 'Necessary only')}
               </button>
               <button type="button" onClick={openConsentSettings} className="btn btn-ghost min-h-[44px] px-3 text-[0.95rem] sm:px-5">
-                הגדרות
+                {t('הגדרות', 'Settings')}
               </button>
             </div>
           </div>
@@ -59,14 +62,14 @@ export default function CookieConsent() {
       <Sheet
         open={consentPanel}
         onOpenChange={(o) => (o ? openConsentSettings() : closeConsentSettings())}
-        title="הגדרות עוגיות"
+        title={t('הגדרות עוגיות', 'Cookie settings')}
         footer={
           <div className="flex flex-wrap gap-2">
             <button type="button" className="btn btn-primary min-h-[44px] px-5 text-[0.95rem]" onClick={() => saveConsent(media)}>
-              שמירת הבחירה
+              {t('שמירת הבחירה', 'Save my choice')}
             </button>
             <button type="button" className="btn btn-ghost min-h-[44px] px-5 text-[0.95rem]" onClick={() => saveConsent(true)}>
-              אישור הכל
+              {t('אישור הכל', 'Accept all')}
             </button>
           </div>
         }
@@ -74,14 +77,19 @@ export default function CookieConsent() {
         <div className="space-y-5 text-[0.98rem] leading-relaxed text-[#2b2b2b]">
           <div className="rounded-2xl border border-line p-4">
             <div className="flex items-center justify-between gap-4">
-              <p className="font-bold">הכרחי</p>
-              <span className="text-sm text-muted">תמיד פעיל</span>
+              <p className="font-bold">{t('הכרחי', 'Necessary')}</p>
+              <span className="text-sm text-muted">{t('תמיד פעיל', 'Always on')}</span>
             </div>
-            <p className="mt-2">שמירת בחירת העוגיות והגדרות הנגישות שלכם בדפדפן, כדי שלא נשאל שוב בכל ביקור.</p>
+            <p className="mt-2">
+              {t(
+                'שמירת בחירת העוגיות, הגדרות הנגישות ושפת האתר בדפדפן שלכם, כדי שלא נשאל שוב בכל ביקור.',
+                "Saves your cookie choice, accessibility settings and site language in your browser, so we don't ask again on every visit."
+              )}
+            </p>
           </div>
           <div className="rounded-2xl border border-line p-4">
             <label className="flex cursor-pointer items-center justify-between gap-4">
-              <span className="font-bold">תוכן מדיה חיצוני</span>
+              <span className="font-bold">{t('תוכן מדיה חיצוני', 'External media')}</span>
               <input
                 type="checkbox"
                 role="switch"
@@ -92,14 +100,16 @@ export default function CookieConsent() {
               />
             </label>
             <p id="media-desc" className="mt-2">
-              הצגת סרטונים מ-Instagram, TikTok, YouTube, Wistia, Vimeo ו-Google Drive. השירותים האלה עשויים לשמור עוגיות
-              ולקבל את כתובת ה-IP שלכם. כבוי: כל סרטון יבקש אישור לפני שייטען.
+              {t(
+                'הצגת סרטונים מ-Instagram, TikTok, YouTube, Wistia, Vimeo ו-Google Drive. השירותים האלה עשויים לשמור עוגיות ולקבל את כתובת ה-IP שלכם. כבוי: כל סרטון יבקש אישור לפני שייטען.',
+                'Shows videos from Instagram, TikTok, YouTube, Wistia, Vimeo and Google Drive. These services may set cookies and receive your IP address. Off: each video asks for permission before it loads.'
+              )}
             </p>
           </div>
           <p>
-            אין באתר עוגיות סטטיסטיקה, פרסום או מעקב.{' '}
+            {t('אין באתר עוגיות סטטיסטיקה, פרסום או מעקב.', 'There are no analytics, advertising or tracking cookies on this site.')}{' '}
             <button type="button" onClick={() => openLegal('cookies')} className="font-bold text-ink underline underline-offset-4">
-              למדיניות העוגיות המלאה
+              {t('למדיניות העוגיות המלאה', 'Read the full cookie policy')}
             </button>
           </p>
         </div>

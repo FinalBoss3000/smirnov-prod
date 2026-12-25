@@ -1,10 +1,12 @@
 import { TESTIMONIALS } from '@/content/testimonials';
+import { useSite } from '@/lib/site-state';
 import VideoTile from '../VideoTile';
 
 // While the list is empty: hidden on the live site, placeholder tiles in `npm run dev`.
-const PREVIEW = Array.from({ length: 4 }, (_, n) => ({ name: `המלצה ${n + 1}`, business: '', url: '' }));
+const PREVIEW = Array.from({ length: 4 }, (_, n) => ({ name: `המלצה ${n + 1}`, nameEn: `Testimonial ${n + 1}`, business: '', url: '' }));
 
 export default function Testimonials() {
+  const { t } = useSite();
   const items = TESTIMONIALS.length ? TESTIMONIALS : import.meta.env.DEV ? PREVIEW : [];
   if (!items.length) return null;
   const isPreview = !TESTIMONIALS.length;
@@ -15,12 +17,12 @@ export default function Testimonials() {
         <div className="flex flex-col items-center text-center">
           <span className="badge">
             <span className="dot" aria-hidden="true" />
-            המלצות
+            {t('המלצות', 'Testimonials')}
           </span>
           <h2 id="reviews-title" className="section-title mt-6">
-            בעלי עסקים <span className="mark">מספרים</span>
+            {t('בעלי עסקים', 'Hear it from')} <span className="mark">{t('מספרים', 'business owners')}</span>
           </h2>
-          <p className="lead mt-5 max-w-[30em]">לחצו על מי שתרצו לשמוע.</p>
+          <p className="lead mt-5 max-w-[30em]">{t('לחצו על מי שתרצו לשמוע.', "Tap anyone you'd like to hear from.")}</p>
         </div>
 
         <ul
@@ -28,11 +30,15 @@ export default function Testimonials() {
             items.length >= 4 ? 'lg:grid-cols-4' : items.length === 3 ? 'md:grid-cols-3' : ''
           }`}
         >
-          {items.map((t, n) => (
-            <li key={`${t.url}-${n}`}>
-              <VideoTile item={t} index={n} placeholder={isPreview} label={t.business ? `${t.name}, ${t.business}` : t.name} />
-            </li>
-          ))}
+          {items.map((item, n) => {
+            const name = t(item.name, item.nameEn || item.name);
+            const business = t(item.business, item.businessEn || item.business);
+            return (
+              <li key={`${item.url}-${n}`}>
+                <VideoTile item={item} index={n} placeholder={isPreview} label={business ? `${name}, ${business}` : name} />
+              </li>
+            );
+          })}
         </ul>
       </div>
     </section>

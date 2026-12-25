@@ -7,7 +7,7 @@ import VideoTile from '../VideoTile';
 const AUTO_MS = 4500;
 
 export default function Works() {
-  const { motionAllowed } = useSite();
+  const { motionAllowed, rtl, t } = useSite();
   const track = useRef(null);
   const section = useRef(null);
   const [index, setIndex] = useState(0);
@@ -20,16 +20,26 @@ export default function Works() {
 
   const auto = motionAllowed && !userPaused && !hovered && playing === 0 && inView && WORKS.length > 1;
 
-  // Which card sits at the start edge (right side in RTL)
+  // Which card sits at the start edge (right side in Hebrew, left side in English)
+  const startEdge = useCallback(
+    (el) => {
+      const box = el.getBoundingClientRect();
+      const cs = getComputedStyle(el);
+      return rtl ? box.right - parseFloat(cs.paddingRight) : box.left + parseFloat(cs.paddingLeft);
+    },
+    [rtl]
+  );
+
   const measure = useCallback(() => {
     const el = track.current;
     if (!el) return;
-    const box = el.getBoundingClientRect();
+    const edge = startEdge(el);
     const cards = [...el.children];
     let best = 0;
     let bestDist = Infinity;
     cards.forEach((c, n) => {
-      const d = Math.abs(c.getBoundingClientRect().right - (box.right - parseFloat(getComputedStyle(el).paddingRight)));
+      const r = c.getBoundingClientRect();
+      const d = Math.abs((rtl ? r.right : r.left) - edge);
       if (d < bestDist) { bestDist = d; best = n; }
     });
     setIndex(best);
@@ -37,7 +47,7 @@ export default function Works() {
     const pos = Math.abs(el.scrollLeft);
     setAtStart(pos < 4);
     setAtEnd(pos > max - 4);
-  }, []);
+  }, [rtl, startEdge]);
 
   const goTo = useCallback(
     (n) => {
@@ -46,11 +56,11 @@ export default function Works() {
       const cards = el.children;
       const target = cards[Math.max(0, Math.min(n, cards.length - 1))];
       if (!target) return;
-      const pad = parseFloat(getComputedStyle(el).paddingRight);
-      const delta = target.getBoundingClientRect().right - (el.getBoundingClientRect().right - pad);
+      const r = target.getBoundingClientRect();
+      const delta = (rtl ? r.right : r.left) - startEdge(el);
       el.scrollBy({ left: delta, behavior: motionAllowed ? 'smooth' : 'auto' });
     },
-    [motionAllowed]
+    [motionAllowed, rtl, startEdge]
   );
 
   useEffect(() => {
@@ -84,17 +94,19 @@ export default function Works() {
       <div className="wrap flex flex-col items-center text-center">
         <span className="badge">
           <span className="dot" aria-hidden="true" />
-          עבודות
+          {t('עבודות', 'Work')}
         </span>
         <h2 id="work-title" className="section-title mt-6">
-          עבודות שיצאו <span className="mark">מאיתנו</span>
+          {t('עבודות שיצאו', 'Videos')} <span className="mark">{t('מאיתנו', 'we made')}</span>
         </h2>
-        <p className="lead mt-5 max-w-[30em]">החליקו לצדדים ולחצו על סרטון כדי לצפות בו.</p>
+        <p className="lead mt-5 max-w-[30em]">
+          {t('החליקו לצדדים ולחצו על סרטון כדי לצפות בו.', 'Swipe sideways and tap a video to watch it.')}
+        </p>
       </div>
 
       <ul
         ref={track}
-        aria-label="עבודות"
+        aria-label={t('עבודות', 'Work')}
         className="bleed-track no-scrollbar mt-12 flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain"
         onPointerEnter={(e) => e.pointerType === 'mouse' && setHovered(true)}
         onPointerLeave={() => setHovered(false)}
@@ -106,16 +118,16 @@ export default function Works() {
           <li
             key={`${w.url}-${n}`}
             className="work-card shrink-0 snap-start"
-            aria-label={`${n + 1} מתוך ${WORKS.length}`}
+            aria-label={t(`${n + 1} מתוך ${WORKS.length}`, `${n + 1} of ${WORKS.length}`)}
           >
-            <VideoTile item={w} label={w.title} index={n} onPlay={onPlay} onStop={onStop} />
+            <VideoTile item={w} label={t(w.title, w.titleEn || w.title)} index={n} onPlay={onPlay} onStop={onStop} />
           </li>
         ))}
       </ul>
 
-      <div className="wrap mt-2 flex items-center justify-center gap-2" role="group" aria-label="שליטה בקרוסלת העבודות">
-        <button type="button" onClick={() => goTo(index - 1)} disabled={atStart} className="round-btn" aria-label="לעבודה הקודמת">
-          <ChevronRight className="h-5 w-5" aria-hidden="true" />
+      <div className="wrap mt-2 flex items-center justify-center gap-2" role="group" aria-label={t('שליטה בקרוסלת העבודות', 'Work carousel controls')}>
+        <button type="button" onClick={() => goTo(index - 1)} disabled={atStart} className="round-btn" aria-label={t('לעבודה הקודמת', 'Previous video')}>
+          {rtl ? <ChevronRight className="h-5 w-5" aria-hidden="true" /> : <ChevronLeft className="h-5 w-5" aria-hidden="true" />}
         </button>
         {motionAllowed && (
           <button
@@ -123,13 +135,15 @@ export default function Works() {
             onClick={() => setUserPaused((p) => !p)}
             className="round-btn"
             aria-pressed={userPaused}
-            aria-label={userPaused ? 'הפעלת גלילה אוטומטית' : 'עצירת גלילה אוטומטית'}
+            aria-label={
+              userPaused ? t('הפעלת גלילה אוטומטית', 'Start auto-scroll') : t('עצירת גלילה אוטומטית', 'Stop auto-scroll')
+            }
           >
             {userPaused ? <Play className="h-4 w-4" aria-hidden="true" /> : <Pause className="h-4 w-4" aria-hidden="true" />}
           </button>
         )}
-        <button type="button" onClick={() => goTo(index + 1)} disabled={atEnd} className="round-btn" aria-label="לעבודה הבאה">
-          <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+        <button type="button" onClick={() => goTo(index + 1)} disabled={atEnd} className="round-btn" aria-label={t('לעבודה הבאה', 'Next video')}>
+          {rtl ? <ChevronLeft className="h-5 w-5" aria-hidden="true" /> : <ChevronRight className="h-5 w-5" aria-hidden="true" />}
         </button>
       </div>
     </section>

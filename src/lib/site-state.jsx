@@ -39,6 +39,33 @@ function readA11y() {
   }
 }
 
+/* ─────────────  Language (Hebrew default, English optional)  ─────────────
+   Kept in localStorage; a ?lang=en / ?lang=he link overrides it.        */
+
+const LANG_KEY = 'deymzzz-lang';
+const META = {
+  he: {
+    title: 'deymzzz prod. | סרטונים קצרים לבעלי עסקים',
+    description:
+      'דאיימז פרודקשן (deymzzz prod.) — סרטונים קצרים לבעלי עסקים: תוכן אורגני, מודעות ממומנות, צילום, כתיבת תסריטים, קופירייטינג ושדרוג עמוד האינסטגרם.',
+  },
+  en: {
+    title: 'deymzzz prod. | Short-form video for business owners',
+    description:
+      'deymzzz prod. creates short-form video for business owners: organic content, paid ads, filming, scriptwriting, copywriting and Instagram profile upgrades.',
+  },
+};
+
+function readLang() {
+  try {
+    const q = new URLSearchParams(window.location.search).get('lang');
+    if (q === 'en' || q === 'he') return q;
+    const saved = localStorage.getItem(LANG_KEY);
+    if (saved === 'en' || saved === 'he') return saved;
+  } catch { /* storage blocked: default */ }
+  return 'he';
+}
+
 const SiteContext = createContext(null);
 
 export function SiteProvider({ children }) {
@@ -46,6 +73,7 @@ export function SiteProvider({ children }) {
   const [consentPanel, setConsentPanel] = useState(false);
   const [legal, setLegal] = useState(null); // 'privacy' | 'cookies' | 'accessibility' | 'terms'
   const [a11y, setA11yState] = useState(readA11y);
+  const [lang, setLangState] = useState(readLang);
   const [systemReduced, setSystemReduced] = useState(
     () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
   );
@@ -72,6 +100,27 @@ export function SiteProvider({ children }) {
       return next;
     });
   }, []);
+
+  const setLang = useCallback((next) => {
+    setLangState(next);
+    try { localStorage.setItem(LANG_KEY, next); } catch { /* ignore */ }
+    const url = new URL(window.location.href);
+    if (next === 'en') url.searchParams.set('lang', 'en');
+    else url.searchParams.delete('lang');
+    history.replaceState(null, '', url.pathname + url.search + url.hash);
+  }, []);
+
+  // Language and direction of the whole page, plus the title and description
+  useEffect(() => {
+    const h = document.documentElement;
+    h.lang = lang;
+    h.dir = lang === 'he' ? 'rtl' : 'ltr';
+    document.title = META[lang].title;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', META[lang].description);
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content', META[lang].title);
+    document.querySelector('meta[property="og:description"]')?.setAttribute('content', META[lang].description);
+    document.querySelector('meta[property="og:locale"]')?.setAttribute('content', lang === 'he' ? 'he_IL' : 'en_US');
+  }, [lang]);
 
   // Reflect accessibility preferences as classes on <html>
   useEffect(() => {
@@ -116,8 +165,13 @@ export function SiteProvider({ children }) {
       a11y,
       setA11y,
       motionAllowed: !systemReduced && !a11y.stopMotion,
+      lang,
+      setLang,
+      rtl: lang === 'he',
+      /** Pick the text for the current language: t('שלום', 'Hello') */
+      t: (he, en) => (lang === 'en' ? en : he),
     }),
-    [consent, saveConsent, consentPanel, legal, a11y, setA11y, systemReduced]
+    [consent, saveConsent, consentPanel, legal, a11y, setA11y, systemReduced, lang, setLang]
   );
 
   return <SiteContext.Provider value={value}>{children}</SiteContext.Provider>;

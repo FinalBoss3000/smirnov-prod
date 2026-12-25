@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Pause, Play } from 'lucide-react';
-import { HERO_QUESTIONS, whatsappHref } from '@/content/site';
+import { HERO_QUESTIONS as QUESTIONS, whatsappHref } from '@/content/site';
 import { useSite } from '@/lib/site-state';
 import { BrandName, WhatsAppIcon, whatsappLinkProps } from '../brand';
 import PhoneFan3D from '../PhoneFan3D';
@@ -11,15 +11,16 @@ const INTERVAL = 4500; // ms per question
 const EASE = [0.16, 1, 0.3, 1];
 
 export default function Hero() {
-  const { motionAllowed } = useSite();
+  const { motionAllowed, lang, t } = useSite();
+  const HERO_QUESTIONS = QUESTIONS[lang];
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
   const running = motionAllowed && !paused;
 
   useEffect(() => {
     if (!running) return;
-    const t = setTimeout(() => setI((n) => (n + 1) % HERO_QUESTIONS.length), INTERVAL);
-    return () => clearTimeout(t);
+    const timer = setTimeout(() => setI((n) => (n + 1) % HERO_QUESTIONS.length), INTERVAL);
+    return () => clearTimeout(timer);
   }, [i, running]);
 
   const enter = (d) =>
@@ -39,7 +40,7 @@ export default function Hero() {
       <div className="wrap relative z-[1] flex flex-col items-center text-center">
         {/* Main heading: hidden on screen, kept for search engines and screen readers */}
         <h1 id="hero-title" className="sr-only">
-          <BrandName /> · סרטונים קצרים לבעלי עסקים
+          <BrandName /> · {t('סרטונים קצרים לבעלי עסקים', 'Short-form video for business owners')}
         </h1>
 
         {/* Rotating question: words blur in one by one. Screen readers get the list once. */}
@@ -53,7 +54,7 @@ export default function Hero() {
           ))}
           <AnimatePresence mode="wait" initial={motionAllowed}>
             <motion.p
-              key={i}
+              key={`${lang}-${i}`}
               className="display col-start-1 row-start-1 self-center"
               exit={motionAllowed ? { opacity: 0, filter: 'blur(10px)', transition: { duration: 0.3 } } : { opacity: 0 }}
             >
@@ -74,18 +75,20 @@ export default function Hero() {
         </div>
 
         <motion.p {...enter(0.25)} className="lead mt-6 max-w-[36em]">
-          רילס, טיקטוק ושורטס לעסקים בכל שלב: תוכן אורגני, מודעות ממומנות, צילום, תסריט, קופי ושדרוג עמוד האינסטגרם.
-          מהרעיון הראשון ועד הפרט הכי קטן.
+          {t(
+            'רילס, טיקטוק ושורטס לעסקים בכל שלב: תוכן אורגני, מודעות ממומנות, צילום, תסריט, קופי ושדרוג עמוד האינסטגרם. מהרעיון הראשון ועד הפרט הכי קטן.',
+            'Reels, TikToks and Shorts for businesses at every stage: organic content, paid ads, filming, scripts, copy and Instagram profile upgrades. From the first idea to the smallest detail.'
+          )}
         </motion.p>
 
         <motion.div {...enter(0.35)} className="mt-8 flex flex-col items-center gap-3 sm:flex-row">
-          <a {...whatsappLinkProps(whatsappHref())} className="btn btn-primary">
+          <a {...whatsappLinkProps(whatsappHref(lang))} className="btn btn-primary">
             <WhatsAppIcon className="h-5 w-5" />
-            דברו איתנו בוואטסאפ
-            <span aria-hidden="true">←</span>
+            {t('דברו איתנו בוואטסאפ', 'Message us on WhatsApp')}
+            <span aria-hidden="true">{t('←', '→')}</span>
           </a>
           <a href="#work" className="btn btn-ghost">
-            לצפייה בעבודות
+            {t('לצפייה בעבודות', 'See our work')}
           </a>
         </motion.div>
 
@@ -94,7 +97,11 @@ export default function Hero() {
             type="button"
             onClick={() => setPaused((p) => !p)}
             className="flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white text-ink transition-colors hover:border-[#bdbdb8]"
-            aria-label={running ? 'עצירת השאלות המתחלפות' : 'הפעלת השאלות המתחלפות'}
+            aria-label={
+              running
+                ? t('עצירת השאלות המתחלפות', 'Pause the rotating questions')
+                : t('הפעלת השאלות המתחלפות', 'Play the rotating questions')
+            }
             aria-pressed={!running}
           >
             {running ? <Pause className="h-4 w-4" aria-hidden="true" /> : <Play className="h-4 w-4" aria-hidden="true" />}

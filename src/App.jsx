@@ -15,14 +15,14 @@ import AccessibilityWidget from '@/components/compliance/AccessibilityWidget';
 import LegalDialog from '@/components/compliance/LegalDialog';
 
 function Page() {
-  const { motionAllowed, consent } = useSite();
+  const { motionAllowed, consent, lang, t } = useSite();
   return (
     <MotionConfig reducedMotion={motionAllowed ? 'never' : 'always'}>
       <a
         href="#main"
-        className="sr-only-focusable fixed right-4 top-3 z-[200] rounded-full bg-brand px-5 py-3 font-bold text-black"
+        className="sr-only-focusable fixed start-4 top-3 z-[200] rounded-full bg-brand px-5 py-3 font-bold text-black"
       >
-        דילוג לתוכן
+        {t('דילוג לתוכן', 'Skip to content')}
       </a>
       <Navbar />
       <main id="main" tabIndex={-1} className="outline-none">
@@ -38,9 +38,9 @@ function Page() {
       {/* Shown once the cookie notice is answered, so the two never stack on a phone */}
       {consent && (
         <a
-          {...whatsappLinkProps(whatsappHref())}
-          className="float-btn left-5 bg-[#25D366] text-black"
-          aria-label="שיחה בוואטסאפ"
+          {...whatsappLinkProps(whatsappHref(lang))}
+          className="float-btn end-5 bg-[#25D366] text-black"
+          aria-label={t('שיחה בוואטסאפ', 'Chat on WhatsApp')}
         >
           <WhatsAppIcon className="h-7 w-7" />
         </a>
