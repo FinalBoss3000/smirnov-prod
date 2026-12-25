@@ -132,10 +132,10 @@ function ScrollStatement({ text }) {
   const words = text.split(' ');
 
   if (!motionAllowed) {
-    return <p ref={ref} className="mx-auto mt-12 max-w-[30em] text-[clamp(1.4rem,2.6vw,2rem)] font-bold leading-snug tracking-[-0.02em]">{text}</p>;
+    return <p ref={ref} className="mx-auto mt-12 max-w-[30em] text-[clamp(1.4rem,2.6vw,2rem)] font-bold md:max-w-none md:whitespace-nowrap md:text-[min(1.75rem,calc((100vw_-_64px)/31))] leading-snug tracking-[-0.02em]">{text}</p>;
   }
   return (
-    <p ref={ref} className="mx-auto mt-12 max-w-[30em] text-[clamp(1.4rem,2.6vw,2rem)] font-bold leading-snug tracking-[-0.02em]">
+    <p ref={ref} className="mx-auto mt-12 max-w-[30em] text-[clamp(1.4rem,2.6vw,2rem)] font-bold md:max-w-none md:whitespace-nowrap md:text-[min(1.75rem,calc((100vw_-_64px)/31))] leading-snug tracking-[-0.02em]">
       <span className="sr-only">{text}</span>
       <span aria-hidden="true">
         {words.map((w, n) => (
