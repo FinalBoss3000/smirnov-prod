@@ -88,14 +88,14 @@ export default function Contact() {
         <div>
           <span className="inline-flex items-center gap-2 rounded-full border border-white/20 px-3.5 py-1.5 text-[0.9rem] font-semibold text-white/85"><span className="dot" aria-hidden="true" />{t('צור קשר', 'Contact')}</span>
           <h2 id="contact-title" className="section-title mt-6">
-            {t('בואו נתחיל', "Let's start")}
+            {t('בואו נגדיל', "Let's grow")}
             <br />
-            <span className="text-brand">{t('מהסרטון הראשון.', 'with your first video.')}</span>
+            <span className="text-brand">{t('את העסק שלכם.', 'your business.')}</span>
           </h2>
           <p className="mt-6 max-w-[42ch] text-[1.15rem] leading-relaxed text-white/75">
             {t(
-              'ספרו לנו בכמה מילים על העסק ומה אתם צריכים. נחזור אליכם, נבין את המטרה ונציע תוכנית עבודה.',
-              "Tell us a few words about your business and what you need. We'll get back to you, understand your goal and propose a plan."
+              'ספרו לנו על העסק ולאן אתם רוצים להגיע. נחזור אליכם ונבנה יחד תוכנית תוכן שמביאה לקוחות.',
+              "Tell us about your business and where you want to take it. We'll get back to you and build a content plan that brings in customers."
             )}
           </p>
 

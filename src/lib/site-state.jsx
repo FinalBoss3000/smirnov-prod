@@ -47,12 +47,12 @@ const META = {
   he: {
     title: 'deymzzz prod. | סרטונים קצרים לבעלי עסקים',
     description:
-      'דאיימז פרודקשן (deymzzz prod.) — סרטונים קצרים לבעלי עסקים: תוכן אורגני, מודעות ממומנות, צילום, כתיבת תסריטים, קופירייטינג ושדרוג עמוד האינסטגרם.',
+      'דאיימז פרודקשן (deymzzz prod.) — סרטונים קצרים שמביאים לעסק לקוחות: תוכן אורגני, מודעות ממומנות, צילום, תסריטים, קופירייטינג ושדרוג עמוד האינסטגרם.',
   },
   en: {
     title: 'deymzzz prod. | Short-form video for business owners',
     description:
-      'deymzzz prod. creates short-form video for business owners: organic content, paid ads, filming, scriptwriting, copywriting and Instagram profile upgrades.',
+      'deymzzz prod. creates short-form videos that bring businesses new customers: organic content, paid ads, filming, scripts, copywriting and Instagram profile upgrades.',
   },
 };
 

@@ -49,8 +49,8 @@ function AdPhone() {
 }
 
 const STATEMENT = {
-  he: 'רעיון, תסריט, צילום ועריכה: הכל עלינו. אתם רק ממשיכים לנהל את העסק.',
-  en: 'Idea, script, filming and editing: we handle it all. You just keep running your business.',
+  he: 'כל סרטון נבנה כדי להביא לכם לקוחות, לא רק צפיות.',
+  en: 'Every video is built to bring you customers, not just views.',
 };
 
 // Each card: the client's problem in their own words, then how we solve it.
@@ -62,7 +62,7 @@ const CARDS_HE = [
     title: 'עמוד שגורם להם להישאר, לעקוב ולחזור.',
     points: [
       'ביו והיילייטס שמסבירים מה אתם תוך שנייה',
-      'סדרות תוכן קבועות שבונות קהל, לא סרטון חד-פעמי',
+      'סדרות תוכן קבועות שבונות קהל שהופך ללקוחות',
       'רילס, טיקטוק ושורטס שמראים את העסק כמו שהוא באמת',
     ],
     Mock: ProfilePhone,
@@ -83,10 +83,10 @@ const CARDS_HE = [
     icon: Clapperboard,
     eyebrow: 'רעיונות, תסריט וצילום',
     problem: 'יש לי מצלמה בטלפון, אבל אין לי מושג מה לצלם.',
-    title: 'מגיעים לצילום עם תוכנית, לא עם לחץ.',
+    title: 'תוכן שמתוכנן להביא לקוחות, לא רק למלא את הפיד.',
     points: [
-      'רעיונות ותסריטים שנכתבים בשבילכם',
-      'רשימת שוטים מוכנה לפני יום הצילום',
+      'רעיונות ותסריטים שנבנים סביב מה שהלקוחות שלכם מחפשים',
+      'כל צילום מראה למה כדאי לבחור דווקא בכם',
       'עזרה בצילום, או עבודה עם מה שכבר צילמתם',
     ],
     Mock: ScriptMock,
@@ -113,7 +113,7 @@ const CARDS_EN = [
     title: 'A profile that makes them stay, follow and come back.',
     points: [
       'A bio and highlights that explain what you do in a second',
-      'Ongoing content series that build an audience, not one-off videos',
+      'Ongoing content series that build an audience that turns into customers',
       'Reels, TikToks and Shorts that show your business as it really is',
     ],
     Mock: ProfilePhone,
@@ -134,10 +134,10 @@ const CARDS_EN = [
     icon: Clapperboard,
     eyebrow: 'Ideas, scripts & filming',
     problem: 'I have a camera on my phone, but no idea what to film.',
-    title: 'Show up to the shoot with a plan, not with stress.',
+    title: 'Content planned to win customers, not just fill your feed.',
     points: [
-      'Ideas and scripts written for you',
-      'A shot list ready before shoot day',
+      'Ideas and scripts built around what your customers are looking for',
+      'Every shot shows why they should choose you',
       "Help on set, or we work with what you've already filmed",
     ],
     Mock: ScriptMock,
@@ -169,8 +169,8 @@ export default function About() {
           <p className="lead mx-auto mt-6 max-w-[36em]">
             <BrandName />{' '}
             {t(
-              'יוצרים סרטונים קצרים לבעלי עסקים מכל תחום ובכל שלב: מתוכן אורגני שבונה קהל ועד מודעות ממומנות שמביאות לקוחות.',
-              'creates short-form videos for business owners in every industry and at every stage: from organic content that builds an audience to paid ads that bring in customers.'
+              'עוזרים לבעלי עסקים לצמוח ברשתות: יותר אנשים שמכירים אתכם, יותר פניות ויותר לקוחות. מעסק שרק נפתח ועד מותג שמוכן לגדול.',
+              'helps business owners grow on social media: more people who know you, more enquiries and more customers. From a business that just opened to a brand ready to scale.'
             )}
           </p>
           <ScrollStatement key={lang} text={STATEMENT[lang]} />
@@ -213,7 +213,7 @@ function ScrollStatement({ text }) {
   const { motionAllowed, lang } = useSite();
   // one line from tablet width up: the font shrinks with the screen (the English line is longer)
   const cls = `mx-auto mt-12 max-w-[30em] text-[clamp(1.4rem,2.6vw,2rem)] font-bold leading-snug tracking-[-0.02em] md:max-w-none md:whitespace-nowrap ${
-    lang === 'en' ? 'md:text-[min(1.45rem,calc((100vw_-_64px)/38))]' : 'md:text-[min(1.75rem,calc((100vw_-_64px)/31))]'
+    lang === 'en' ? 'md:text-[min(2rem,calc((100vw_-_64px)/27))]' : 'md:text-[min(2.1rem,calc((100vw_-_64px)/23))]'
   }`;
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.9', 'end 0.5'] });

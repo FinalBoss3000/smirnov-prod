@@ -76,8 +76,8 @@ export default function Hero() {
 
         <motion.p {...enter(0.25)} className="lead mt-6 max-w-[36em]">
           {t(
-            'רילס, טיקטוק ושורטס לעסקים בכל שלב: תוכן אורגני, מודעות ממומנות, צילום, תסריט, קופי ושדרוג עמוד האינסטגרם. מהרעיון הראשון ועד הפרט הכי קטן.',
-            'Reels, TikToks and Shorts for businesses at every stage: organic content, paid ads, filming, scripts, copy and Instagram profile upgrades. From the first idea to the smallest detail.'
+            'סרטונים קצרים שמביאים לעסק שלכם לקוחות חדשים: רילס, טיקטוק, שורטס ומודעות ממומנות שהופכים צופים לפניות, ופניות ללקוחות.',
+            'Short-form videos that bring your business new customers: Reels, TikToks, Shorts and paid ads that turn viewers into leads, and leads into clients.'
           )}
         </motion.p>
 
