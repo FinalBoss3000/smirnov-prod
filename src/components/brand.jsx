@@ -1,4 +1,4 @@
-import { BRAND } from '@/content/site';
+import { BRAND, BRAND_HE } from '@/content/site';
 
 export function Logo({ className = '', width = 480, eager = false }) {
   return (
@@ -65,6 +65,7 @@ export function whatsappLinkProps(href) {
 }
 
 /* The brand name inside Hebrew text: isolated as LTR so the final "." stays after "prod" */
+/** The business name inside Hebrew text (the logo keeps the Latin "deymzzz prod."). */
 export function BrandName() {
-  return <bdi dir="ltr" className="whitespace-nowrap">deymzzz prod.</bdi>;
+  return <span className="whitespace-nowrap">{BRAND_HE}</span>;
 }

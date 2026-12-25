@@ -4,10 +4,12 @@
 // ─────────────────────────────────────────────────────────────
 
 export const BRAND = 'deymzzz prod.';
+// The name as written inside Hebrew text
+export const BRAND_HE = 'דאיימז פרודקשן';
 
 // WhatsApp number in international format, digits only (972 + number without the leading 0)
 export const WHATSAPP_NUMBER = '972559253821';
-export const WHATSAPP_MESSAGE = 'היי, הגעתי מהאתר של deymzzz prod. ואשמח לשמוע פרטים';
+export const WHATSAPP_MESSAGE = 'היי, הגעתי מהאתר של דאיימז פרודקשן ואשמח לשמוע פרטים';
 
 export const CONTACT_EMAIL = 'contactspve@gmail.com';
 
