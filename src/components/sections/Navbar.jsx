@@ -84,7 +84,7 @@ export default function Navbar() {
 
   return (
     <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-4">
-      <div className="on-dark pointer-events-auto flex w-full max-w-[640px] items-center justify-between gap-4 rounded-full bg-ink py-2 pe-2 ps-4 shadow-lift sm:ps-5">
+      <div className="on-dark pointer-events-auto flex w-full max-w-[760px] items-center justify-between gap-3 rounded-full bg-ink py-2 pe-2 ps-4 shadow-lift sm:ps-5">
         <a href="#top" className="shrink-0" aria-label={t('deymzzz prod. — לראש העמוד', 'deymzzz prod. — back to top')}>
           <Logo className="h-8 w-auto sm:h-9" width={120} eager />
         </a>
@@ -95,7 +95,7 @@ export default function Navbar() {
               <li key={l.href}>
                 <a
                   href={l.href}
-                  className="inline-flex min-h-[44px] items-center rounded-full px-3 text-[0.95rem] font-medium text-white/80 transition-colors hover:text-white"
+                  className="inline-flex min-h-[44px] items-center whitespace-nowrap rounded-full px-3 text-[0.95rem] font-medium text-white/80 transition-colors hover:text-white"
                 >
                   {l.label}
                 </a>
