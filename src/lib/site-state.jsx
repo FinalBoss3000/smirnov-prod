@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, useRef } from 'react';
 
 /* ─────────────  Consent (cookies / third-party media)  ─────────────
    necessary: always on (consent choice + accessibility preferences, kept in localStorage)
@@ -101,8 +101,32 @@ export function SiteProvider({ children }) {
     });
   }, []);
 
+  // Switching language: the page fades out, the language (and direction) changes while
+  // it is hidden, then it fades back in. The switch's own knob keeps sliding meanwhile.
+  const langTimers = useRef([]);
   const setLang = useCallback((next) => {
-    setLangState(next);
+    const h = document.documentElement;
+    const reduced =
+      h.classList.contains('a11y-stop-motion') || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    langTimers.current.forEach(clearTimeout);
+    langTimers.current = [];
+    if (reduced) {
+      h.classList.remove('lang-anim', 'lang-out');
+      setLangState(next);
+    } else {
+      h.classList.add('lang-anim', 'lang-out');
+      langTimers.current.push(
+        setTimeout(() => {
+          setLangState(next);
+          requestAnimationFrame(() =>
+            requestAnimationFrame(() => {
+              h.classList.remove('lang-out');
+              langTimers.current.push(setTimeout(() => h.classList.remove('lang-anim'), 400));
+            })
+          );
+        }, 180)
+      );
+    }
     try { localStorage.setItem(LANG_KEY, next); } catch { /* ignore */ }
     const url = new URL(window.location.href);
     if (next === 'en') url.searchParams.set('lang', 'en');

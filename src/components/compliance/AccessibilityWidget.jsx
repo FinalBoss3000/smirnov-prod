@@ -34,7 +34,8 @@ export default function AccessibilityWidget() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="fixed start-0 top-1/2 z-[60] flex h-12 w-11 -translate-y-1/2 items-center justify-center rounded-e-2xl bg-ink text-white shadow-lift transition-[width] duration-200 hover:w-14"
+        data-lang-fade
+          className="fixed start-0 top-1/2 z-[60] flex h-12 w-11 -translate-y-1/2 items-center justify-center rounded-e-2xl bg-ink text-white shadow-lift transition-[width] duration-200 hover:w-14"
         aria-label={t('תפריט נגישות', 'Accessibility menu')}
         aria-haspopup="dialog"
         aria-expanded={open}

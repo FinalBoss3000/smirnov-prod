@@ -242,3 +242,14 @@ html.a11y-cursor, html.a11y-cursor * {
     animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important;
   }
 }
+
+/* Language switch: a short fade out and back in (see setLang in site-state.jsx) */
+html.lang-anim :is(main, footer, header nav, header .btn, [data-lang-fade]) {
+  transition: opacity 0.38s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.38s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+html.lang-anim.lang-out :is(main, footer, header nav, header .btn, [data-lang-fade]) {
+  opacity: 0;
+  filter: blur(4px);
+  transition-duration: 0.18s;
+  transition-timing-function: ease-in;
+}

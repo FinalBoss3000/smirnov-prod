@@ -32,6 +32,7 @@ export default function CookieConsent() {
           ref={bar}
           role="region"
           aria-label={t('הודעה על שימוש בעוגיות', 'Cookie notice')}
+          data-lang-fade
           className="fixed inset-x-3 bottom-[calc(12px+env(safe-area-inset-bottom))] z-[70] mx-auto max-w-[920px] rounded-[var(--radius-sm)] border border-line bg-white shadow-lift"
         >
           <div className="flex flex-col gap-3 p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between lg:gap-6">

@@ -39,6 +39,7 @@ function Page() {
       {consent && (
         <a
           {...whatsappLinkProps(whatsappHref(lang))}
+          data-lang-fade
           className="float-btn end-5 bg-[#25D366] text-black"
           aria-label={t('שיחה בוואטסאפ', 'Chat on WhatsApp')}
         >

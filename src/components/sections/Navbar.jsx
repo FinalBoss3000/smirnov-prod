@@ -10,6 +10,9 @@ const showTestimonials = TESTIMONIALS.length > 0 || import.meta.env.DEV;
 /** Hebrew / English switch: two buttons on a pill, the active one under a sliding cyan knob. */
 function LangSwitch() {
   const { lang, setLang } = useSite();
+  // The knob moves at once; the page itself changes language mid-fade (see setLang)
+  const [knob, setKnob] = useState(lang);
+  useEffect(() => setKnob(lang), [lang]);
   const opts = [
     { id: 'he', label: 'עב', name: 'עברית' },
     { id: 'en', label: 'EN', name: 'English' },
@@ -24,7 +27,7 @@ function LangSwitch() {
       <span
         aria-hidden="true"
         className={`absolute bottom-[3px] top-[3px] w-[calc(50%-3px)] rounded-full bg-brand transition-transform duration-300 ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none ${
-          lang === 'he' ? 'translate-x-0' : 'translate-x-full'
+          knob === 'he' ? 'translate-x-0' : 'translate-x-full'
         } left-[3px]`}
       />
       {opts.map((o) => (
@@ -32,11 +35,15 @@ function LangSwitch() {
           key={o.id}
           type="button"
           lang={o.id}
-          aria-pressed={lang === o.id}
+          aria-pressed={knob === o.id}
           aria-label={o.name}
-          onClick={() => setLang(o.id)}
+          onClick={() => {
+            if (o.id === knob) return;
+            setKnob(o.id);
+            setLang(o.id);
+          }}
           className={`relative z-[1] flex h-9 min-w-[38px] items-center justify-center rounded-full px-2 text-[0.8rem] font-extrabold transition-colors ${
-            lang === o.id ? 'text-black' : 'text-white/75 hover:text-white'
+            knob === o.id ? 'text-black' : 'text-white/75 hover:text-white'
           }`}
         >
           {o.label}
