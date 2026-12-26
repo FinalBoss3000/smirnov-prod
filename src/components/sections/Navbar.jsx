@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { Logo } from '../brand';
 import { TESTIMONIALS } from '@/content/testimonials';
@@ -45,8 +46,10 @@ function LangSwitch() {
   );
 }
 
+const EASE = [0.2, 0.8, 0.2, 1];
+
 export default function Navbar() {
-  const { t } = useSite();
+  const { t, motionAllowed } = useSite();
   const LINKS = [
     { label: t('מה אנחנו עושים', 'What we do'), href: '#about' },
     { label: t('עבודות', 'Work'), href: '#work' },
@@ -75,10 +78,17 @@ export default function Navbar() {
         else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
       }
     };
+    // A tap anywhere outside the menu card and the menu button closes it
+    const onDown = (e) => {
+      if (panel.current?.contains(e.target) || menuBtn.current?.contains(e.target)) return;
+      setOpen(false);
+    };
     document.addEventListener('keydown', onKey);
+    document.addEventListener('pointerdown', onDown);
     return () => {
       document.body.style.overflow = '';
       document.removeEventListener('keydown', onKey);
+      document.removeEventListener('pointerdown', onDown);
     };
   }, [open]);
 
@@ -119,34 +129,73 @@ export default function Navbar() {
             aria-controls="mobile-menu"
             aria-label={open ? t('סגירת התפריט', 'Close menu') : t('פתיחת התפריט', 'Open menu')}
           >
-            {open ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
+            <AnimatePresence initial={false} mode="wait">
+              <motion.span
+                key={open ? 'x' : 'menu'}
+                initial={motionAllowed ? { opacity: 0, rotate: -90, scale: 0.6 } : false}
+                animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                exit={motionAllowed ? { opacity: 0, rotate: 90, scale: 0.6 } : { opacity: 0 }}
+                transition={{ duration: 0.18, ease: EASE }}
+                className="flex"
+              >
+                {open ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
+              </motion.span>
+            </AnimatePresence>
           </button>
         </div>
       </div>
 
-      {/* Mobile: menu card under the pill */}
-      <div
-        id="mobile-menu"
-        ref={panel}
-        hidden={!open}
-        className="pointer-events-auto fixed inset-x-3 top-[84px] rounded-[var(--radius)] bg-white p-3 shadow-lift md:hidden"
-      >
-        <nav aria-label={t('ניווט ראשי', 'Main navigation')}>
-          <ul>
-            {[...LINKS, { label: t('צור קשר', 'Contact'), href: '#contact' }].map((l) => (
-              <li key={l.href}>
-                <a
-                  href={l.href}
-                  onClick={() => setOpen(false)}
-                  className="flex min-h-[56px] items-center rounded-2xl px-4 text-xl font-bold hover:bg-paper"
-                >
-                  {l.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </div>
+      {/* Mobile: a soft backdrop and the menu card under the pill */}
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            key="backdrop"
+            aria-hidden="true"
+            className="pointer-events-auto fixed inset-0 -z-10 bg-black/25 backdrop-blur-[2px] md:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: motionAllowed ? 0.25 : 0 }}
+          />
+        )}
+        {open && (
+          <motion.div
+            key="panel"
+            id="mobile-menu"
+            ref={panel}
+            className="pointer-events-auto fixed inset-x-3 top-[84px] origin-top rounded-[var(--radius)] bg-white p-3 shadow-lift md:hidden"
+            initial={motionAllowed ? { opacity: 0, y: -12, scale: 0.96 } : { opacity: 0 }}
+            animate={{ opacity: 1, y: 0, scale: 1, transition: { duration: motionAllowed ? 0.32 : 0, ease: EASE } }}
+            exit={motionAllowed ? { opacity: 0, y: -8, scale: 0.97, transition: { duration: 0.2, ease: EASE } } : { opacity: 0, transition: { duration: 0 } }}
+          >
+            <nav aria-label={t('ניווט ראשי', 'Main navigation')}>
+              <motion.ul
+                initial="hidden"
+                animate="show"
+                variants={{ show: { transition: { staggerChildren: motionAllowed ? 0.045 : 0, delayChildren: motionAllowed ? 0.06 : 0 } } }}
+              >
+                {[...LINKS, { label: t('צור קשר', 'Contact'), href: '#contact' }].map((l) => (
+                  <motion.li
+                    key={l.href}
+                    variants={{
+                      hidden: motionAllowed ? { opacity: 0, y: -6 } : { opacity: 1 },
+                      show: { opacity: 1, y: 0, transition: { duration: 0.28, ease: EASE } },
+                    }}
+                  >
+                    <a
+                      href={l.href}
+                      onClick={() => setOpen(false)}
+                      className="flex min-h-[56px] items-center rounded-2xl px-4 text-xl font-bold hover:bg-paper"
+                    >
+                      {l.label}
+                    </a>
+                  </motion.li>
+                ))}
+              </motion.ul>
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }
