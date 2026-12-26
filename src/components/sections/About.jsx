@@ -23,15 +23,23 @@ function PhoneShot({ name, alt }) {
     />
   );
 }
-function ProfilePhone() {
+/* The client's own illustration: a phone with a video editor, film strip and export button */
+function EditorPhone() {
   const { t } = useSite();
   return (
-    <PhoneShot
-      name="profile"
+    <img
+      src="/brand/organic-phone-900.webp"
+      srcSet="/brand/organic-phone-480.webp 480w, /brand/organic-phone-900.webp 900w"
+      sizes="(min-width: 768px) 440px, 92vw"
       alt={t(
-        'דוגמה לעמוד אינסטגרם עסקי מעוצב, עם היילייטס וסרטונים בפיד',
-        'Example of a designed business Instagram profile, with highlights and videos in the feed'
+        'איור: טלפון עם עורך וידאו, פיד של סרטונים ופס צילום שמקיף אותו',
+        'Illustration: a phone with a video editor, a feed of videos and a film strip around it'
       )}
+      width="900"
+      height="1045"
+      loading="lazy"
+      decoding="async"
+      className="mx-auto w-[min(440px,100%)] transition-transform duration-500 ease-out hover:-translate-y-1"
     />
   );
 }
@@ -65,7 +73,7 @@ const CARDS_HE = [
       'סדרות תוכן קבועות שבונות קהל שהופך ללקוחות',
       'רילס, טיקטוק ושורטס שמראים את העסק כמו שהוא באמת',
     ],
-    Mock: ProfilePhone,
+    Mock: EditorPhone,
   },
   {
     icon: Megaphone,
@@ -116,7 +124,7 @@ const CARDS_EN = [
       'Ongoing content series that build an audience that turns into customers',
       'Reels, TikToks and Shorts that show your business as it really is',
     ],
-    Mock: ProfilePhone,
+    Mock: EditorPhone,
   },
   {
     icon: Megaphone,
