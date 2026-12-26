@@ -26,7 +26,7 @@ export default function Testimonials() {
         </div>
 
         <ul
-          className={`mt-12 grid grid-cols-2 gap-3 sm:gap-4 md:gap-5 ${
+          className={`mt-12 grid grid-cols-2 gap-3 sm:gap-4 md:gap-5 max-md:[&>li:last-child:nth-child(odd)]:col-span-2 max-md:[&>li:last-child:nth-child(odd)]:mx-auto max-md:[&>li:last-child:nth-child(odd)]:w-[calc(50%-6px)] max-md:sm:[&>li:last-child:nth-child(odd)]:w-[calc(50%-8px)] ${
             items.length >= 4 ? 'lg:grid-cols-4' : items.length === 3 ? 'md:grid-cols-3' : ''
           }`}
         >
