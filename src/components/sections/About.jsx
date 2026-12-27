@@ -3,54 +3,62 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { Check, Clapperboard, Megaphone, Scissors, Users } from 'lucide-react';
 import { useSite } from '@/lib/site-state';
 import { BrandName } from '../brand';
-import { ScriptMock, TimelineMock } from '../mocks';
+import { ScriptMock } from '../mocks';
 
-/* A finished phone picture (mockups-design.com iPhone 16 mockup, flattened with our screen) */
-function PhoneShot({ name, alt }) {
-  const { lang } = useSite();
-  const file = lang === 'en' ? `${name}-en` : name; // the English site shows English screens
+/* The client's own illustrations (transparent PNG cut-outs, saved as WebP) */
+function Illustration({ name, width, height, alt }) {
   return (
     <img
-      src={`/brand/phone-${file}-720.webp`}
-      srcSet={`/brand/phone-${file}-440.webp 440w, /brand/phone-${file}-720.webp 720w`}
-      sizes="(min-width: 768px) 260px, 60vw"
-      alt={alt}
-      width="720"
-      height="1472"
-      loading="lazy"
-      decoding="async"
-      className="mx-auto w-[min(260px,62%)] drop-shadow-[0_28px_40px_rgba(10,10,10,0.25)] transition-transform duration-500 ease-out hover:-translate-y-1"
-    />
-  );
-}
-/* The client's own illustration: a phone with a video editor, film strip and export button */
-function EditorPhone() {
-  const { t } = useSite();
-  return (
-    <img
-      src="/brand/organic-phone-900.webp"
-      srcSet="/brand/organic-phone-480.webp 480w, /brand/organic-phone-900.webp 900w"
+      src={`/brand/ill-${name}-900.webp`}
+      srcSet={`/brand/ill-${name}-480.webp 480w, /brand/ill-${name}-900.webp 900w`}
       sizes="(min-width: 768px) 440px, 92vw"
-      alt={t(
-        'איור: טלפון עם עורך וידאו, פיד של סרטונים ופס צילום שמקיף אותו',
-        'Illustration: a phone with a video editor, a feed of videos and a film strip around it'
-      )}
-      width="900"
-      height="1045"
+      alt={alt}
+      width={width}
+      height={height}
       loading="lazy"
       decoding="async"
       className="mx-auto w-[min(440px,100%)] transition-transform duration-500 ease-out hover:-translate-y-1"
     />
   );
 }
-function AdPhone() {
+function ProfileIllustration() {
   const { t } = useSite();
   return (
-    <PhoneShot
-      name="ad"
+    <Illustration
+      name="profile"
+      width="900"
+      height="1086"
       alt={t(
-        'דוגמה לשיחה: בעל עסק כותב שהוא משלם על מודעות ומקבל לייקים ולא לקוחות, ואנחנו עונים עם מודעה חדשה שעוצרת גלילה',
-        "Example chat: a business owner writes that they pay for ads and get likes, not customers, and we reply with a new ad that stops the scroll"
+        'איור: עמוד אינסטגרם עסקי מעוצב עם היילייטס וסרטונים, כפתור מעקב ו־1,240 עוקבים חדשים',
+        'Illustration: a designed business Instagram page with highlights and videos, a Follow button and 1,240 new followers'
+      )}
+    />
+  );
+}
+function AdIllustration() {
+  const { t } = useSite();
+  return (
+    <Illustration
+      name="ad"
+      width="900"
+      height="1023"
+      alt={t(
+        'איור: מודעה ממומנת בטלפון עם כפתור שליחת הודעה, הודעות נכנסות מלקוחות ועלייה של 38% בפניות',
+        'Illustration: a sponsored video ad with a Send message button, incoming customer messages and leads up 38%'
+      )}
+    />
+  );
+}
+function EditorIllustration() {
+  const { t } = useSite();
+  return (
+    <Illustration
+      name="editor"
+      width="900"
+      height="1045"
+      alt={t(
+        'איור: טלפון עם עורך וידאו, פיד של סרטונים ופס צילום שמקיף אותו',
+        'Illustration: a phone with a video editor, a feed of videos and a film strip around it'
       )}
     />
   );
@@ -73,7 +81,7 @@ const CARDS_HE = [
       'סדרות תוכן קבועות שבונות קהל שהופך ללקוחות',
       'רילס, טיקטוק ושורטס שמראים את העסק כמו שהוא באמת',
     ],
-    Mock: EditorPhone,
+    Mock: ProfileIllustration,
   },
   {
     icon: Megaphone,
@@ -85,7 +93,7 @@ const CARDS_HE = [
       'מסר אחד ברור בכל מודעה, בלי לבלבל את הצופה',
       'קריאה לפעולה שהופכת צפייה לפנייה',
     ],
-    Mock: AdPhone,
+    Mock: AdIllustration,
   },
   {
     icon: Clapperboard,
@@ -109,7 +117,7 @@ const CARDS_HE = [
       'מזהים אתכם מהשנייה הראשונה, עוד לפני שרואים את השם',
       'לקוחות שסומכים עליכם עוד לפני השיחה הראשונה',
     ],
-    Mock: TimelineMock,
+    Mock: EditorIllustration,
   },
 ];
 
@@ -124,7 +132,7 @@ const CARDS_EN = [
       'Ongoing content series that build an audience that turns into customers',
       'Reels, TikToks and Shorts that show your business as it really is',
     ],
-    Mock: EditorPhone,
+    Mock: ProfileIllustration,
   },
   {
     icon: Megaphone,
@@ -136,7 +144,7 @@ const CARDS_EN = [
       'One clear message per ad, nothing to confuse the viewer',
       'A call to action that turns views into leads',
     ],
-    Mock: AdPhone,
+    Mock: AdIllustration,
   },
   {
     icon: Clapperboard,
@@ -160,7 +168,7 @@ const CARDS_EN = [
       'People recognise you in the first second, before they see your name',
       'Clients who trust you before the first call',
     ],
-    Mock: TimelineMock,
+    Mock: EditorIllustration,
   },
 ];
 
