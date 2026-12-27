@@ -13,12 +13,12 @@ export default function Sheet({ open, onOpenChange, title, children, footer, wid
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-[90] bg-black/40 backdrop-blur-sm data-[state=open]:animate-in data-[state=open]:fade-in-0" />
+        <Dialog.Overlay className="sheet-overlay fixed inset-0 z-[90] bg-black/40 backdrop-blur-sm" />
         <Dialog.Content
           dir={lang === 'he' ? 'rtl' : 'ltr'}
           lang={lang}
           aria-describedby={undefined}
-          className={`fixed z-[100] flex flex-col overflow-hidden border border-line bg-white text-ink shadow-lift focus:outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 ${position}`}
+          className={`fixed z-[100] flex flex-col overflow-hidden border border-line bg-white text-ink shadow-lift focus:outline-none ${side === 'start' ? 'sheet-side' : 'sheet-center'} ${position}`}
         >
           <div className="flex items-center justify-between gap-4 border-b border-line px-6 py-4">
             <Dialog.Title className="text-xl font-extrabold tracking-[-0.02em]">{title}</Dialog.Title>
