@@ -192,9 +192,11 @@ export default function About() {
           <ScrollStatement key={lang} text={STATEMENT[lang]} />
         </div>
 
-        <ul className="mt-16 grid gap-4 md:grid-cols-2 md:gap-5">
+        {/* The grid keeps the Hebrew order in both languages, so each card (and its illustration)
+            stays in the same place when the language changes; the text inside follows the language */}
+        <ul dir="rtl" className="mt-16 grid gap-4 md:grid-cols-2 md:gap-5">
           {CARDS.map(({ icon: Icon, eyebrow, problem, title, points, Mock }) => (
-            <li key={eyebrow} className="card flex flex-col overflow-hidden p-7 md:p-9">
+            <li key={eyebrow} dir={lang === 'he' ? 'rtl' : 'ltr'} className="card flex flex-col overflow-hidden p-7 md:p-9">
               <span className="icon-chip">
                 <Icon className="h-5 w-5" aria-hidden="true" />
               </span>
