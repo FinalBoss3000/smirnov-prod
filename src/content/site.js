@@ -27,12 +27,12 @@ export const FORM_ENDPOINT =
 // ── Legal details (required by Israeli law; fill in before launch) ──
 // Shown in the privacy policy, terms and accessibility statement.
 export const LEGAL = {
-  ownerName: '',            // שם בעל/ת העסק או שם החברה
-  businessId: '',           // מספר עוסק / ח.פ.
-  mailingAddress: '',       // כתובת למשלוח דואר (רחוב ועיר)
-  accessibilityCoordinator: '', // שם רכז/ת הנגישות
-  accessibilityPhone: '055-925-3821',
-  lastUpdated: '05.12.2026',
+  ownerName: 'דמיטרי סמירנוב',   // the name the business is registered under
+  ownerNameEn: 'Dmitry Smirnov',
+  businessId: '',                // optional: מספר עוסק. Shown in the legal pages only when filled in
+  // No phone number or postal address is shown anywhere on the site, by the owner's choice.
+  // Contact is by email and WhatsApp messages.
+  lastUpdated: '27.12.2026',
 };
 
 /** WhatsApp link with the opening message in the visitor's language ('he' | 'en'). */

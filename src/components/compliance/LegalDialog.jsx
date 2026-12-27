@@ -1,5 +1,5 @@
-import { CONTACT_EMAIL, LEGAL } from '@/content/site';
-import { BrandName } from '../brand';
+import { CONTACT_EMAIL, LEGAL, whatsappHref } from '@/content/site';
+import { BrandName, whatsappLinkProps } from '../brand';
 import { useSite } from '@/lib/site-state';
 import Sheet from './Sheet';
 
@@ -9,6 +9,13 @@ function V({ v, what, en = false }) {
 }
 
 const Mail = () => <a href={`mailto:${CONTACT_EMAIL}`} dir="ltr">{CONTACT_EMAIL}</a>;
+/* WhatsApp link that does not write the number out */
+const WhatsApp = ({ en = false }) => (
+  <a {...whatsappLinkProps(whatsappHref(en ? 'en' : 'he'))}>{en ? 'send us a WhatsApp message' : 'שליחת הודעה בוואטסאפ'}</a>
+);
+const BizId = ({ en = false }) =>
+  LEGAL.businessId ? <>{en ? `, business ID ${LEGAL.businessId}` : `, עוסק ${LEGAL.businessId}`}</> : null;
+const OwnerEn = () => <>{LEGAL.ownerNameEn || LEGAL.ownerName}</>;
 
 const DOCS_HE = {
   privacy: {
@@ -22,8 +29,8 @@ const DOCS_HE = {
 
         <h3>מי אחראי על המידע</h3>
         <p>
-          <BrandName />, בבעלות <V v={LEGAL.ownerName} what="שם בעל/ת העסק" />, עוסק/ח.פ. <V v={LEGAL.businessId} what="מספר עוסק" />.
-          ליצירת קשר בנושאי פרטיות: <Mail />, כתובת: <V v={LEGAL.mailingAddress} what="כתובת למשלוח דואר" />.
+          <BrandName />, בבעלות <V v={LEGAL.ownerName} what="שם בעל/ת העסק" />
+          <BizId />. ליצירת קשר בנושאי פרטיות: <Mail />.
         </p>
 
         <h3>איזה מידע נאסף</h3>
@@ -158,13 +165,11 @@ const DOCS_HE = {
 
         <h3>נתקלתם בבעיה?</h3>
         <p>
-          אם משהו באתר לא נגיש לכם, נשמח לשמוע ולתקן. רכז/ת הנגישות: <V v={LEGAL.accessibilityCoordinator} what="שם רכז/ת הנגישות" />
-          <br />
-          טלפון: <span dir="ltr">{LEGAL.accessibilityPhone}</span>
+          אם משהו באתר לא נגיש לכם, נשמח לשמוע ולתקן. איש קשר לנושא נגישות: צוות <BrandName />
           <br />
           אימייל: <Mail />
           <br />
-          כתובת למשלוח דואר: <V v={LEGAL.mailingAddress} what="כתובת למשלוח דואר" />
+          וואטסאפ (הודעות טקסט): <WhatsApp />
         </p>
         <p>הצהרה זו עודכנה בתאריך {LEGAL.lastUpdated}.</p>
       </>
@@ -211,8 +216,8 @@ const DOCS_HE = {
 
         <h3>פרטי העסק</h3>
         <p>
-          <BrandName />, <V v={LEGAL.ownerName} what="שם בעל/ת העסק" />, עוסק/ח.פ. <V v={LEGAL.businessId} what="מספר עוסק" />,{' '}
-          <V v={LEGAL.mailingAddress} what="כתובת" />. אימייל: <Mail />.
+          <BrandName />, <V v={LEGAL.ownerName} what="שם בעל/ת העסק" />
+          <BizId />. אימייל: <Mail />.
         </p>
         <p>עדכון אחרון: {LEGAL.lastUpdated}.</p>
       </>
@@ -241,9 +246,8 @@ const DOCS_EN = {
 
         <h3>Who is responsible for the information</h3>
         <p>
-          <BrandName />, owned by <V en v={LEGAL.ownerName} what="business owner's name" />, business ID{' '}
-          <V en v={LEGAL.businessId} what="business ID number" />. For privacy matters: <Mail />, address:{' '}
-          <V en v={LEGAL.mailingAddress} what="mailing address" />.
+          <BrandName />, owned by <OwnerEn />
+          <BizId en />. For privacy matters: <Mail />.
         </p>
 
         <h3>What information we collect</h3>
@@ -379,14 +383,12 @@ const DOCS_EN = {
 
         <h3>Found a problem?</h3>
         <p>
-          If something on the site isn't accessible to you, we want to hear about it and fix it. Accessibility coordinator:{' '}
-          <V en v={LEGAL.accessibilityCoordinator} what="accessibility coordinator's name" />
-          <br />
-          Phone: <span dir="ltr">{LEGAL.accessibilityPhone}</span>
+          If something on the site isn't accessible to you, we want to hear about it and fix it. Accessibility contact: the{' '}
+          <BrandName /> team
           <br />
           Email: <Mail />
           <br />
-          Mailing address: <V en v={LEGAL.mailingAddress} what="mailing address" />
+          WhatsApp (text messages): <WhatsApp en />
         </p>
         <p>This statement was last updated on {LEGAL.lastUpdated}.</p>
       </>
@@ -432,9 +434,8 @@ const DOCS_EN = {
 
         <h3>Business details</h3>
         <p>
-          <BrandName />, <V en v={LEGAL.ownerName} what="business owner's name" />, business ID{' '}
-          <V en v={LEGAL.businessId} what="business ID number" />, <V en v={LEGAL.mailingAddress} what="address" />. Email:{' '}
-          <Mail />.
+          <BrandName />, <OwnerEn />
+          <BizId en />. Email: <Mail />.
         </p>
         <p>Last updated: {LEGAL.lastUpdated}.</p>
       </>
