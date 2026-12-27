@@ -20,11 +20,4 @@ export const WORKS = [
   { title: 'מאמן כושר · אביב שטרית', titleEn: 'Fitness coach · Aviv Shitrit', url: 'https://youtube.com/shorts/PteyD614cJc', poster: '/videos/yt-PteyD614cJc.webp' },
   { title: 'קורס מסחר · דן סטר', titleEn: 'Trading course · Dan Ster', url: 'https://youtube.com/shorts/n6VU0cA_7gE', poster: '/videos/yt-n6VU0cA_7gE.webp' },
   { title: 'גיוס איש מכירות · דן סטר', titleEn: 'Hiring a salesperson · Dan Ster', url: 'https://youtube.com/shorts/LTqr26M9pwY', poster: '/videos/yt-LTqr26M9pwY.webp' },
-  { title: 'רילס למאמן כושר', titleEn: 'Reel for a fitness coach', url: 'https://www.instagram.com/reel/DPZLxArDGED/' },
-  { title: 'רילס לצלם כדורסל', titleEn: 'Reel for a basketball photographer', url: 'https://www.instagram.com/reel/DLP2ZbAI-R0/' },
-  { title: 'מודעה ממומנת למאמן', titleEn: 'Paid ad for a coach', url: 'https://mitasmirno.wistia.com/medias/pmjrtgzx66' },
-  { title: 'אנימציה', titleEn: 'Animation', url: 'https://www.instagram.com/reel/DW4QIQxjGPO/' },
-  { title: 'אנימציה למותג', titleEn: 'Brand animation', url: 'https://mitasmirno.wistia.com/medias/8290xqoqza' },
-  { title: 'סרטון ספורט', titleEn: 'Sports video', url: 'https://mitasmirno.wistia.com/medias/kxlr1h0bkp' },
-  { title: 'סרטון ספורט', titleEn: 'Sports video', url: 'https://mitasmirno.wistia.com/medias/uesnpf18vp' },
 ];
