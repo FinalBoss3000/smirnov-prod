@@ -3,7 +3,6 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { Check, Clapperboard, Megaphone, Scissors, Users } from 'lucide-react';
 import { useSite } from '@/lib/site-state';
 import { BrandName } from '../brand';
-import { ScriptMock } from '../mocks';
 
 /* The client's own illustrations (transparent PNG cut-outs, saved as WebP) */
 function Illustration({ name, width, height, alt }) {
@@ -45,6 +44,20 @@ function AdIllustration() {
       alt={t(
         'איור: מודעה ממומנת בטלפון עם כפתור שליחת הודעה, הודעות נכנסות מלקוחות ועלייה של 38% בפניות',
         'Illustration: a sponsored video ad with a Send message button, incoming customer messages and leads up 38%'
+      )}
+    />
+  );
+}
+function ScriptIllustration() {
+  const { t } = useSite();
+  return (
+    <Illustration
+      name="script"
+      width="900"
+      height="968"
+      alt={t(
+        'איור: טלפון מצלם בעל עסק, לצד תסריט עם הוק, ערך וקריאה לפעולה, סטוריבורד, לוח תוכן, טבעת תאורה ומיקרופון',
+        'Illustration: a phone filming a business owner, next to a script with a hook, value and call to action, a storyboard, a content calendar, a ring light and a microphone'
       )}
     />
   );
@@ -96,18 +109,6 @@ const CARDS_HE = [
     Mock: AdIllustration,
   },
   {
-    icon: Clapperboard,
-    eyebrow: 'רעיונות, תסריט וצילום',
-    problem: 'יש לי מצלמה בטלפון, אבל אין לי מושג מה לצלם.',
-    title: 'תוכן שמתוכנן להביא לקוחות, לא רק למלא את הפיד.',
-    points: [
-      'רעיונות ותסריטים שנבנים סביב מה שהלקוחות שלכם מחפשים',
-      'כל צילום מראה למה כדאי לבחור דווקא בכם',
-      'עזרה בצילום, או עבודה עם מה שכבר צילמתם',
-    ],
-    Mock: ScriptMock,
-  },
-  {
     icon: Scissors,
     eyebrow: 'עריכת פרימיום',
     problem: 'אני מוכר שירות ברמה גבוהה, אבל הסרטונים שלי נראים זולים.',
@@ -118,6 +119,18 @@ const CARDS_HE = [
       'לקוחות שסומכים עליכם עוד לפני השיחה הראשונה',
     ],
     Mock: EditorIllustration,
+  },
+  {
+    icon: Clapperboard,
+    eyebrow: 'רעיונות, תסריט וצילום',
+    problem: 'יש לי מצלמה בטלפון, אבל אין לי מושג מה לצלם.',
+    title: 'תוכן שמתוכנן להביא לקוחות, לא רק למלא את הפיד.',
+    points: [
+      'רעיונות ותסריטים שנבנים סביב מה שהלקוחות שלכם מחפשים',
+      'כל צילום מראה למה כדאי לבחור דווקא בכם',
+      'עזרה בצילום, או עבודה עם מה שכבר צילמתם',
+    ],
+    Mock: ScriptIllustration,
   },
 ];
 
@@ -147,18 +160,6 @@ const CARDS_EN = [
     Mock: AdIllustration,
   },
   {
-    icon: Clapperboard,
-    eyebrow: 'Ideas, scripts & filming',
-    problem: 'I have a camera on my phone, but no idea what to film.',
-    title: 'Content planned to win customers, not just fill your feed.',
-    points: [
-      'Ideas and scripts built around what your customers are looking for',
-      'Every shot shows why they should choose you',
-      "Help on set, or we work with what you've already filmed",
-    ],
-    Mock: ScriptMock,
-  },
-  {
     icon: Scissors,
     eyebrow: 'Premium editing',
     problem: 'My service is high-end, but my videos look cheap.',
@@ -169,6 +170,18 @@ const CARDS_EN = [
       'Clients who trust you before the first call',
     ],
     Mock: EditorIllustration,
+  },
+  {
+    icon: Clapperboard,
+    eyebrow: 'Ideas, scripts & filming',
+    problem: 'I have a camera on my phone, but no idea what to film.',
+    title: 'Content planned to win customers, not just fill your feed.',
+    points: [
+      'Ideas and scripts built around what your customers are looking for',
+      'Every shot shows why they should choose you',
+      "Help on set, or we work with what you've already filmed",
+    ],
+    Mock: ScriptIllustration,
   },
 ];
 

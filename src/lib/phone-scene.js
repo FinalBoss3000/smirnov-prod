@@ -172,21 +172,26 @@ export async function mountPhoneScene(host, { screens, motionAllowed, onReady })
     return holder;
   });
 
-  let narrow = false;
+  // Framing: all five phones on every screen, cut by the bottom edge at the same depth as on
+  // desktop. The fan's width always fits. On a wide area the top of the phones sits near the top
+  // (desktop); on a taller area the cut line stays where it is on desktop and the space above
+  // the phones simply grows.
+  const FAN_W = 1800; // world width that must fit
+  const REF_ASPECT = 4.3; // the desktop hero's phone area (about 1440 x 330)
+  const REF_HH = FAN_W / REF_ASPECT / 2;
+  const CUT_Y = 280 - REF_HH * 1.8; // world height of the bottom edge on desktop
   function resize() {
     const w = host.clientWidth;
     const h = host.clientHeight;
     if (!w || !h) return;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    narrow = w < 640;
-    phones[0].visible = phones[4].visible = !narrow;
-    const span = narrow ? 1050 : 1800; // world width that must fit
+    const hh = FAN_W / camera.aspect / 2;
+    const cy = camera.aspect >= REF_ASPECT ? 280 - hh * 0.8 : CUT_Y + hh;
     const halfV = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-    const dist = span / 2 / (halfV * camera.aspect);
-    const hh = dist * halfV;
-    camera.position.set(0, 280 - hh * 0.8, dist);
-    camera.lookAt(0, 280 - hh * 0.8, 0);
+    const dist = hh / halfV;
+    camera.position.set(0, cy, dist);
+    camera.lookAt(0, cy, 0);
     camera.updateProjectionMatrix();
   }
   resize();

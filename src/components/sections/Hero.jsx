@@ -31,7 +31,7 @@ export default function Hero() {
   const words = HERO_QUESTIONS[i].split(' ');
 
   return (
-    <section id="top" aria-labelledby="hero-title" className="relative flex min-h-[100svh] flex-col overflow-hidden pt-[calc(var(--nav-h)+20px)]">
+    <section id="top" aria-labelledby="hero-title" className="relative flex flex-col overflow-hidden pt-[calc(var(--nav-h)+20px)] landscape:min-h-[100svh]">
       {/* Pixel plus-sign field: folds into cyan minus signs around the pointer */}
       <PixelField
         animate={motionAllowed}
@@ -115,7 +115,8 @@ export default function Hero() {
       </div>
 
       {/* 3D phones (the client's iPhone model), cut by the bottom of the screen */}
-      <PhoneFan3D className="mt-8 min-h-[150px] flex-[1_1_0px] sm:min-h-[170px]" />
+      {/* Upright screens: a strip with the desktop's proportions, so the fan looks the same everywhere */}
+      <PhoneFan3D className="mt-10 aspect-[43/10] w-full landscape:mt-8 landscape:aspect-auto landscape:min-h-[170px] landscape:flex-[1_1_0px]" />
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-paper to-transparent" />
     </section>
   );
