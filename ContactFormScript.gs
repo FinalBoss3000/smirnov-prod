@@ -12,13 +12,25 @@
 
 var TO = 'contactspve@gmail.com';
 
+// Spam guard: at most MAX_PER_HOUR emails an hour, so a bot cannot flood the inbox.
+var MAX_PER_HOUR = 20;
+
 function doGet(e) {
   try {
     var p = (e && e.parameter) || {};
-    var name    = clean(p.name)    || '\u05dc\u05d0 \u05e6\u05d5\u05d9\u05df';
-    var phone   = clean(p.phone)   || '\u05dc\u05d0 \u05e6\u05d5\u05d9\u05df';
-    var email   = clean(p.email);
-    var message = clean(p.message) || '(\u05dc\u05dc\u05d0 \u05d4\u05d5\u05d3\u05e2\u05d4)';
+    if (p.website) return json({ success: true }); // hidden field a person never fills: a bot
+
+    var name    = oneLine(clean(p.name, 100));
+    var phone   = oneLine(clean(p.phone, 30));
+    var email   = oneLine(clean(p.email, 200));
+    var message = clean(p.message, 3000) || '(\u05dc\u05dc\u05d0 \u05d4\u05d5\u05d3\u05e2\u05d4)';
+    var digits = phone.replace(/\D/g, '');
+    if (!name || digits.length < 7 || digits.length > 15) return json({ success: false, error: 'invalid' });
+
+    var cache = CacheService.getScriptCache();
+    var count = Number(cache.get('sent') || 0);
+    if (count >= MAX_PER_HOUR) return json({ success: false, error: 'busy' });
+    cache.put('sent', String(count + 1), 3600);
 
     var mail = {
       to: TO,
@@ -43,7 +55,10 @@ function doGet(e) {
   }
 }
 
-function clean(v) { return v ? String(v).trim().slice(0, 5000) : ''; }
+function clean(v, max) { return v ? String(v).trim().slice(0, max || 3000) : ''; }
+
+// no line breaks in fields that end up in the subject or headers
+function oneLine(v) { return v.replace(/[\r\n]+/g, ' '); }
 
 function isEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v || ''); }
 
