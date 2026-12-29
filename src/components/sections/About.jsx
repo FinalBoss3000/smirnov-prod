@@ -4,20 +4,35 @@ import { Check, Clapperboard, Megaphone, Scissors, Users } from 'lucide-react';
 import { useSite } from '@/lib/site-state';
 import { BrandName } from '../brand';
 
-/* The client's own illustrations (transparent PNG cut-outs, saved as WebP) */
+/* Language switching: after the first switch, every illustration rises in again with a blur.
+   (The cards remount when the language changes, so this is tracked outside them.) */
+let firstLang = null;
+let switchedOnce = false;
+
+/* The client's own illustrations (saved as WebP) */
 function Illustration({ name, width, height, alt }) {
+  const { lang, motionAllowed } = useSite();
+  if (firstLang === null) firstLang = lang;
+  if (lang !== firstLang) switchedOnce = true;
+  const animate = motionAllowed && switchedOnce;
   return (
-    <img
-      src={`/brand/ill-${name}-900.webp`}
-      srcSet={`/brand/ill-${name}-480.webp 480w, /brand/ill-${name}-900.webp 900w`}
-      sizes="(min-width: 768px) 440px, 92vw"
-      alt={alt}
-      width={width}
-      height={height}
-      loading="lazy"
-      decoding="async"
-      className="mx-auto w-[min(440px,100%)] transition-transform duration-500 ease-out hover:-translate-y-1"
-    />
+    <motion.div
+      initial={animate ? { opacity: 0, y: 28, filter: 'blur(10px)' } : false}
+      animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+      transition={{ duration: 0.75, delay: 0.12, ease: [0.2, 0.8, 0.2, 1] }}
+    >
+      <img
+        src={`/brand/ill-${name}-900.webp`}
+        srcSet={`/brand/ill-${name}-480.webp 480w, /brand/ill-${name}-900.webp 900w`}
+        sizes="(min-width: 768px) 440px, 92vw"
+        alt={alt}
+        width={width}
+        height={height}
+        loading="lazy"
+        decoding="async"
+        className="mx-auto w-[min(440px,100%)] transition-transform duration-500 ease-out hover:-translate-y-1"
+      />
+    </motion.div>
   );
 }
 function ProfileIllustration() {
