@@ -21,29 +21,31 @@ function Illustration({ name, width, height, alt }) {
   );
 }
 function ProfileIllustration() {
-  const { t } = useSite();
+  const { lang, t } = useSite();
+  const en = lang === 'en';
   return (
     <Illustration
-      name="profile"
+      name={en ? 'profile-en' : 'profile'}
       width="900"
-      height="1086"
+      height="1080"
       alt={t(
-        'איור: עמוד אינסטגרם עסקי מעוצב עם היילייטס וסרטונים, כפתור מעקב ו־1,240 עוקבים חדשים',
-        'Illustration: a designed business Instagram page with highlights and videos, a Follow button and 1,240 new followers'
+        'צילום מסך של עמוד אינסטגרם עסקי: תמונת פרופיל, היילייטס של תוצאות, ביקורות, טיפים ושאלות נפוצות, ופיד של סרטונים עם אלפי צפיות',
+        'Screenshot of a business Instagram profile: profile picture, highlights for results, reviews, tips and FAQ, and a feed of videos with thousands of views'
       )}
     />
   );
 }
 function AdIllustration() {
-  const { t } = useSite();
+  const { lang, t } = useSite();
+  const en = lang === 'en';
   return (
     <Illustration
-      name="ad"
+      name={en ? 'ad-en' : 'ad'}
       width="900"
-      height="1023"
+      height="1080"
       alt={t(
-        'איור: מודעה ממומנת בטלפון עם כפתור שליחת הודעה, הודעות נכנסות מלקוחות ועלייה של 38% בפניות',
-        'Illustration: a sponsored video ad with a Send message button, incoming customer messages and leads up 38%'
+        'צילום מסך של תיבת הודעות עסקית: חמש הודעות חדשות מלקוחות שראו את הפרסומת, ששואלים על מחיר וזמינות',
+        'Screenshot of a business inbox: five new messages from customers who saw the ad, asking about price and availability'
       )}
     />
   );
