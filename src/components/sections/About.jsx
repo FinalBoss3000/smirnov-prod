@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { AudioLines, Check, ChevronsLeftRight, Clapperboard, Megaphone, Palette, Scissors, Sparkles, Users } from 'lucide-react';
 import { useSite } from '@/lib/site-state';
@@ -100,11 +100,37 @@ const EDIT_CARDS = [
 ];
 function SplitCard({ n, pos }) {
   const { t } = useSite();
+  const [split, setSplit] = useState(50); // % of the frame showing the raw footage
+  const frame = useRef(null);
+  const dragging = useRef(false);
+  const moveTo = (clientX) => {
+    const r = frame.current.getBoundingClientRect();
+    setSplit(Math.min(100, Math.max(0, ((clientX - r.left) / r.width) * 100)));
+  };
+  const onKey = (e) => {
+    const step = e.shiftKey ? 10 : 4;
+    const next = { ArrowLeft: split - step, ArrowRight: split + step, Home: 0, End: 100 }[e.key];
+    if (next === undefined) return;
+    e.preventDefault();
+    setSplit(Math.min(100, Math.max(0, next)));
+  };
   return (
     <div className={`absolute ${pos}`}>
       <div className="rounded-[22px] border border-line bg-white p-[5%] shadow-[0_18px_40px_-20px_rgba(10,10,10,0.35)] transition-[transform,box-shadow] duration-500 ease-out hover:-translate-y-2 hover:shadow-[0_28px_50px_-20px_rgba(10,10,10,0.4)]">
-        <div dir="ltr" className="relative aspect-[9/16] overflow-hidden rounded-[15px] bg-ink">
-          <img src={`/brand/edit-${n}-after.webp`} alt="" width="540" height="960" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+        <div
+          ref={frame}
+          dir="ltr"
+          className="relative aspect-[9/16] cursor-ew-resize touch-pan-y select-none overflow-hidden rounded-[15px] bg-ink"
+          onPointerDown={(e) => {
+            dragging.current = true;
+            e.currentTarget.setPointerCapture(e.pointerId);
+            moveTo(e.clientX);
+          }}
+          onPointerMove={(e) => dragging.current && moveTo(e.clientX)}
+          onPointerUp={() => (dragging.current = false)}
+          onPointerCancel={() => (dragging.current = false)}
+        >
+          <img src={`/brand/edit-${n}-after.webp`} alt="" width="540" height="960" loading="lazy" decoding="async" draggable={false} className="pointer-events-none absolute inset-0 h-full w-full object-cover" />
           <img
             src={`/brand/edit-${n}-before.webp`}
             alt=""
@@ -112,16 +138,29 @@ function SplitCard({ n, pos }) {
             height="960"
             loading="lazy"
             decoding="async"
-            className="absolute inset-0 h-full w-full object-cover [clip-path:inset(0_50%_0_0)]"
+            draggable={false}
+            style={{ clipPath: `inset(0 ${100 - split}% 0 0)` }}
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover"
           />
-          <span aria-hidden="true" className="absolute inset-y-0 left-1/2 w-[2px] -translate-x-1/2 bg-white/95" />
-          <span aria-hidden="true" className="absolute left-1/2 top-1/2 grid h-[15%] max-h-9 min-h-6 aspect-square -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-ink ring-2 ring-[#00D9FF]">
-            <ChevronsLeftRight className="h-1/2 w-1/2" strokeWidth={2.4} />
+          <span aria-hidden="true" style={{ left: `${split}%` }} className="pointer-events-none absolute inset-y-0 w-[2px] -translate-x-1/2 bg-white/95" />
+          <span
+            role="slider"
+            tabIndex={0}
+            aria-label={t(`השוואה לפני ואחרי, דוגמה ${n}`, `Before and after comparison, example ${n}`)}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={Math.round(split)}
+            aria-valuetext={t(`${Math.round(split)}% לפני העריכה`, `${Math.round(split)}% before editing`)}
+            onKeyDown={onKey}
+            style={{ left: `${split}%` }}
+            className="absolute top-1/2 grid h-[15%] max-h-9 min-h-6 aspect-square -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-ink ring-2 ring-[#00D9FF] transition-transform duration-200 hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          >
+            <ChevronsLeftRight className="h-1/2 w-1/2" strokeWidth={2.4} aria-hidden="true" />
           </span>
-          <span className="absolute left-[6%] top-[4%] rounded-full bg-black/55 px-2 py-0.5 text-[clamp(0.55rem,1.6vw,0.72rem)] font-bold text-white backdrop-blur-sm">
+          <span className="pointer-events-none absolute left-[6%] top-[4%] rounded-full bg-black/55 px-2 py-0.5 text-[clamp(0.55rem,1.6vw,0.72rem)] font-bold text-white backdrop-blur-sm">
             {t('לפני', 'Before')}
           </span>
-          <span className="absolute right-[6%] top-[4%] rounded-full bg-black px-2 py-0.5 text-[clamp(0.55rem,1.6vw,0.72rem)] font-bold text-white">
+          <span className="pointer-events-none absolute right-[6%] top-[4%] rounded-full bg-black px-2 py-0.5 text-[clamp(0.55rem,1.6vw,0.72rem)] font-bold text-white">
             {t('אחרי', 'After')}
           </span>
         </div>
@@ -139,10 +178,10 @@ function EditingCards() {
   return (
     <Rise>
       <div
-        role="img"
+        role="group"
         aria-label={t(
-          'שלוש דוגמאות מעבודות אמיתיות: בכל כרטיס, חצי מהפריים לפני העריכה וחצי אחריה, עם תיקון צבעים, גרפיקה וכתוביות',
-          'Three examples from real projects: in each card, half the frame before editing and half after, with colour grading, graphics and captions'
+          'שלוש דוגמאות מעבודות אמיתיות: בכל כרטיס, הפריים לפני העריכה ואחריה. גררו את הקו כדי להשוות',
+          'Three examples from real projects: each card shows the frame before and after editing. Drag the line to compare'
         )}
         dir="ltr"
         className="relative mx-auto aspect-[440/400] w-[min(440px,100%)]"
