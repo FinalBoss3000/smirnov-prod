@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { Check, Clapperboard, Megaphone, Scissors, Users } from 'lucide-react';
+import { AudioLines, Check, ChevronsLeftRight, Clapperboard, Megaphone, Palette, Scissors, Sparkles, Users } from 'lucide-react';
 import { useSite } from '@/lib/site-state';
 import { BrandName } from '../brand';
 
@@ -9,18 +9,28 @@ import { BrandName } from '../brand';
 let firstLang = null;
 let switchedOnce = false;
 
-/* The client's own illustrations (saved as WebP) */
-function Illustration({ name, width, height, alt }) {
+/* Rises in with a blur after a language switch (see firstLang above) */
+function Rise({ children, className = '' }) {
   const { lang, motionAllowed } = useSite();
   if (firstLang === null) firstLang = lang;
   if (lang !== firstLang) switchedOnce = true;
   const animate = motionAllowed && switchedOnce;
   return (
     <motion.div
+      className={className}
       initial={animate ? { opacity: 0, y: 28, filter: 'blur(10px)' } : false}
       animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
       transition={{ duration: 0.75, delay: 0.12, ease: [0.2, 0.8, 0.2, 1] }}
     >
+      {children}
+    </motion.div>
+  );
+}
+
+/* The client's own illustrations (saved as WebP) */
+function Illustration({ name, width, height, alt }) {
+  return (
+    <Rise>
       <img
         src={`/brand/ill-${name}-900.webp`}
         srcSet={`/brand/ill-${name}-480.webp 480w, /brand/ill-${name}-900.webp 900w`}
@@ -32,7 +42,7 @@ function Illustration({ name, width, height, alt }) {
         decoding="async"
         className="mx-auto w-[min(440px,100%)] transition-transform duration-500 ease-out hover:-translate-y-1"
       />
-    </motion.div>
+    </Rise>
   );
 }
 function ProfileIllustration() {
@@ -80,18 +90,76 @@ function ScriptIllustration() {
     />
   );
 }
-function EditorIllustration() {
+/* Premium editing: three real before/after frames from the client's own edits, the raw
+   footage on the left half and the finished edit on the right, stacked like cards.
+   Each card lifts on its own when the pointer is over it. */
+const EDIT_CARDS = [
+  { n: 2, pos: 'left-[1%] top-[15%] w-[39%] -rotate-[7deg] z-0' },
+  { n: 3, pos: 'right-[0%] top-[8%] w-[40%] rotate-[5deg] z-0' },
+  { n: 1, pos: 'left-1/2 top-0 w-[47%] -translate-x-1/2 z-10' },
+];
+function SplitCard({ n, pos }) {
   const { t } = useSite();
   return (
-    <Illustration
-      name="editor"
-      width="900"
-      height="1045"
-      alt={t(
-        'איור: טלפון עם עורך וידאו, פיד של סרטונים ופס צילום שמקיף אותו',
-        'Illustration: a phone with a video editor, a feed of videos and a film strip around it'
-      )}
-    />
+    <div className={`absolute ${pos}`}>
+      <div className="rounded-[22px] border border-line bg-white p-[5%] shadow-[0_18px_40px_-20px_rgba(10,10,10,0.35)] transition-[transform,box-shadow] duration-500 ease-out hover:-translate-y-2 hover:shadow-[0_28px_50px_-20px_rgba(10,10,10,0.4)]">
+        <div dir="ltr" className="relative aspect-[9/16] overflow-hidden rounded-[15px] bg-ink">
+          <img src={`/brand/edit-${n}-after.webp`} alt="" width="540" height="960" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+          <img
+            src={`/brand/edit-${n}-before.webp`}
+            alt=""
+            width="540"
+            height="960"
+            loading="lazy"
+            decoding="async"
+            className="absolute inset-0 h-full w-full object-cover [clip-path:inset(0_50%_0_0)]"
+          />
+          <span aria-hidden="true" className="absolute inset-y-0 left-1/2 w-[2px] -translate-x-1/2 bg-white/95" />
+          <span aria-hidden="true" className="absolute left-1/2 top-1/2 grid h-[15%] max-h-9 min-h-6 aspect-square -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-ink ring-2 ring-[#00D9FF]">
+            <ChevronsLeftRight className="h-1/2 w-1/2" strokeWidth={2.4} />
+          </span>
+          <span className="absolute left-[6%] top-[4%] rounded-full bg-black/55 px-2 py-0.5 text-[clamp(0.55rem,1.6vw,0.72rem)] font-bold text-white backdrop-blur-sm">
+            {t('לפני', 'Before')}
+          </span>
+          <span className="absolute right-[6%] top-[4%] rounded-full bg-black px-2 py-0.5 text-[clamp(0.55rem,1.6vw,0.72rem)] font-bold text-white">
+            {t('אחרי', 'After')}
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}
+function EditingCards() {
+  const { t } = useSite();
+  const chips = [
+    { Icon: Palette, label: t('תיקון צבעים', 'Colour grading') },
+    { Icon: AudioLines, label: t('סאונד אפקטים', 'Sound design') },
+    { Icon: Sparkles, label: t('גרפיקה', 'Motion graphics') },
+  ];
+  return (
+    <Rise>
+      <div
+        role="img"
+        aria-label={t(
+          'שלוש דוגמאות מעבודות אמיתיות: בכל כרטיס, חצי מהפריים לפני העריכה וחצי אחריה, עם תיקון צבעים, גרפיקה וכתוביות',
+          'Three examples from real projects: in each card, half the frame before editing and half after, with colour grading, graphics and captions'
+        )}
+        dir="ltr"
+        className="relative mx-auto aspect-[440/400] w-[min(440px,100%)]"
+      >
+        {EDIT_CARDS.map((c) => (
+          <SplitCard key={c.n} {...c} />
+        ))}
+      </div>
+      <ul className="mt-5 flex flex-wrap justify-center gap-2">
+        {chips.map(({ Icon, label }) => (
+          <li key={label} className="flex items-center gap-2 rounded-full bg-paper px-3.5 py-2 text-[0.88rem] text-[#2b2b2b]">
+            <Icon className="h-4 w-4" aria-hidden="true" />
+            {label}
+          </li>
+        ))}
+      </ul>
+    </Rise>
   );
 }
 
@@ -136,7 +204,7 @@ const CARDS_HE = [
       'מזהים אתכם מהשנייה הראשונה, עוד לפני שרואים את השם',
       'לקוחות שסומכים עליכם עוד לפני השיחה הראשונה',
     ],
-    Mock: EditorIllustration,
+    Mock: EditingCards,
   },
   {
     icon: Clapperboard,
@@ -187,7 +255,7 @@ const CARDS_EN = [
       'People recognise you in the first second, before they see your name',
       'Clients who trust you before the first call',
     ],
-    Mock: EditorIllustration,
+    Mock: EditingCards,
   },
   {
     icon: Clapperboard,
