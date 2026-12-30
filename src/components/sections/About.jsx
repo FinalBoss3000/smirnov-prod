@@ -66,15 +66,16 @@ function AdIllustration() {
   );
 }
 function ScriptIllustration() {
-  const { t } = useSite();
+  const { lang, t } = useSite();
+  const en = lang === 'en';
   return (
     <Illustration
-      name="script"
+      name={en ? 'script-en' : 'script'}
       width="900"
-      height="968"
+      height={en ? '992' : '952'}
       alt={t(
-        'איור: טלפון מצלם בעל עסק, לצד תסריט עם הוק, ערך וקריאה לפעולה, סטוריבורד, לוח תוכן, טבעת תאורה ומיקרופון',
-        'Illustration: a phone filming a business owner, next to a script with a hook, value and call to action, a storyboard, a content calendar, a ring light and a microphone'
+        'תוכנית תוכן חודשית: שבעה רעיונות לסרטונים, כל אחד עם הסטטוס שלו: מוכן, מצלמים כעת, תסריט או רעיון',
+        "A monthly content plan: seven video ideas, each with its status: ready, filming, script or idea"
       )}
     />
   );
