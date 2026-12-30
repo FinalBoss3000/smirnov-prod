@@ -34,6 +34,7 @@ function Page() {
         <Contact />
       </main>
       <Footer />
+      <div aria-hidden="true" className="lang-veil" />
 
       {/* Shown once the cookie notice is answered, so the two never stack on a phone */}
       {consent && (

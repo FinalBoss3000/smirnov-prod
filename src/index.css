@@ -243,15 +243,23 @@ html.a11y-cursor, html.a11y-cursor * {
   }
 }
 
-/* Language switch: a short fade out and back in (see setLang in site-state.jsx) */
-html.lang-anim :is(main, footer, header nav, header .btn, [data-lang-fade]) {
-  transition: opacity 0.38s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.38s cubic-bezier(0.2, 0.8, 0.2, 1);
+/* Language switch (see setLang in site-state.jsx): a screen-sized veil fades in with a blur,
+   the language changes behind it, then it fades away. A veil the size of the screen is cheap,
+   so it also runs smoothly on phones (blurring the whole long page is not). */
+.lang-veil {
+  position: fixed; inset: 0; z-index: 45; pointer-events: none;
+  background: rgba(245, 245, 243, 0.94);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  opacity: 0; visibility: hidden;
 }
-html.lang-anim.lang-out :is(main, footer, header nav, header .btn, [data-lang-fade]) {
-  opacity: 0;
-  filter: blur(4px);
-  transition-duration: 0.18s;
-  transition-timing-function: ease-in;
+html.lang-anim .lang-veil { visibility: visible; transition: opacity 0.38s cubic-bezier(0.2, 0.8, 0.2, 1); }
+html.lang-anim.lang-out .lang-veil { opacity: 1; transition-duration: 0.18s; transition-timing-function: ease-in; }
+/* small things that change side or text fade on their own */
+html.lang-anim :is(header nav, header .btn, [data-lang-fade]) {
+  transition: opacity 0.38s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+html.lang-anim.lang-out :is(header nav, header .btn, [data-lang-fade]) {
+  opacity: 0; transition-duration: 0.18s; transition-timing-function: ease-in;
 }
 
 /* Dialogs (Sheet.jsx): open and close animations. Radix keeps the element until the closing
