@@ -1,9 +1,6 @@
 // ─────────────────────────────────────────────────────────────
 //  "About me" section (the founder). Everything shown there is in this file.
 //
-//  TODO (founder): replace the placeholder texts below with your own words,
-//  in Hebrew (he) and English (en). Keep the bio to 3–4 short lines.
-//
 //  TODO (founder): add your photo.
 //    1. Save a portrait photo (4:5, at least 800×1000) as public/brand/founder.webp
 //    2. Set  photo: '/brand/founder.webp'
@@ -29,24 +26,21 @@ export const FOUNDER = {
     en: { before: 'Nice to meet you,', mark: "I'm Dmitry" },
   },
 
-  // TODO (founder): your own 3–4 lines.
+  // The founder's own words.
   bio: {
     he: [
-      'אני המייסד של דאיימז פרודקשן.',
-      'אני עובד עם בעלי עסקים שרוצים שהתוכן שלהם יעבוד בשבילם: יביא פניות, לא רק צפיות.',
-      'כל פרויקט מתחיל בשיחה על העסק, על הלקוחות שלכם ועל מה שהם מחפשים.',
+      'זה התחיל ממצלמת GoPro שאמא קנתה לי ומסרטונים שערכתי לעצמי ליוטיוב. משם המשכתי לעריכה עבור צלמי כדורסל, ואחר כך לעבודה עם בעלי עסקים.',
+      'ראיתי עסקים מצוינים שהסרטונים שלהם פשוט לא מראים כמה הם טובים. בשביל זה הקמתי את דאיימז פרודקשן.',
     ],
     en: [
-      "I'm the founder of deymzzz prod.",
-      'I work with business owners who want their content to work for them: to bring enquiries, not just views.',
-      'Every project starts with a conversation about your business, your customers and what they are looking for.',
+      'It started with a GoPro my mom bought me and the videos I edited for my own YouTube channel. From there I went on to edit for basketball photographers, and then to work with business owners.',
+      "I kept seeing great businesses whose videos simply didn't show how good they are. That's why I started deymzzz prod.",
     ],
   },
 
-  // TODO (founder): one line about how you work.
   howIWork: {
-    he: 'איך אני עובד: שיחה אחת, תוכנית תוכן ברורה, וליווי מהרעיון ועד הסרטון שעולה לאוויר.',
-    en: 'How I work: one conversation, a clear content plan, and support from the idea to the video going live.',
+    he: 'איך אני עובד: קודם כול לומד את העסק שלכם: איך אתם עובדים, מי הלקוחות שלכם ולמה בוחרים דווקא בכם. רק אז מתחילים לכתוב ולצלם. אני מלווה כל פרויקט אישית, מההתחלה ועד הסוף.',
+    en: 'How I work: first I get to know your business: how you work, who your customers are and why they choose you. Only then do we start writing and filming. I guide every project personally, from start to finish.',
   },
 
   video: {
