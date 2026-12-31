@@ -23,10 +23,15 @@ export default function Hero() {
     return () => clearTimeout(timer);
   }, [i, running]);
 
-  const enter = (d) =>
-    motionAllowed
-      ? { initial: { opacity: 0, y: 14, filter: 'blur(6px)' }, animate: { opacity: 1, y: 0, filter: 'blur(0px)' }, transition: { duration: 0.8, delay: d, ease: EASE } }
-      : {};
+  // The headline, subtitle and buttons are visible on the first paint (no entrance animation):
+  // most visitors arrive from Instagram on phones and must see the offer at once.
+  const enter = () => ({});
+  // Only questions after the first one animate in; the first is shown as is.
+  const [rotated, setRotated] = useState(false);
+  useEffect(() => {
+    if (i > 0) setRotated(true);
+  }, [i]);
+  const animateWords = motionAllowed && (i > 0 || rotated);
 
   const words = HERO_QUESTIONS[i].split(' ');
 
@@ -52,7 +57,7 @@ export default function Hero() {
           {HERO_QUESTIONS.map((q) => (
             <p key={q} className="display invisible col-start-1 row-start-1">{q}</p>
           ))}
-          <AnimatePresence mode="wait" initial={motionAllowed}>
+          <AnimatePresence mode="wait" initial={false}>
             <motion.p
               key={`${lang}-${i}`}
               className="display col-start-1 row-start-1 self-center"
@@ -62,7 +67,7 @@ export default function Hero() {
                 <motion.span
                   key={n}
                   className="hero-word"
-                  initial={motionAllowed ? { opacity: 0, y: 16, filter: 'blur(12px)' } : false}
+                  initial={animateWords ? { opacity: 0, y: 16, filter: 'blur(12px)' } : false}
                   animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                   transition={{ duration: 0.6, delay: 0.12 + n * 0.07, ease: EASE }}
                 >

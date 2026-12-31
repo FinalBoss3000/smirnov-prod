@@ -75,7 +75,7 @@ export function SiteProvider({ children }) {
   const [a11y, setA11yState] = useState(readA11y);
   const [lang, setLangState] = useState(readLang);
   const [systemReduced, setSystemReduced] = useState(
-    () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
+    () => (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) || false
   );
 
   useEffect(() => {

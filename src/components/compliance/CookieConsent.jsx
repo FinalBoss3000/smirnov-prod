@@ -5,7 +5,8 @@ import Sheet from './Sheet';
 export default function CookieConsent() {
   const { consent, saveConsent, consentPanel, openConsentSettings, closeConsentSettings, openLegal, t } = useSite();
   const bar = useRef(null);
-  const showBar = !consent && !consentPanel;
+  // not in the build-time HTML (no JavaScript yet = the buttons could not work)
+  const showBar = typeof window !== 'undefined' && !consent && !consentPanel;
   const [media, setMedia] = useState(!!consent?.media);
 
   useEffect(() => setMedia(!!consent?.media), [consent, consentPanel]);
@@ -33,26 +34,27 @@ export default function CookieConsent() {
           role="region"
           aria-label={t('הודעה על שימוש בעוגיות', 'Cookie notice')}
           data-lang-fade
-          className="fixed inset-x-3 bottom-[calc(12px+env(safe-area-inset-bottom))] z-[70] mx-auto max-w-[920px] rounded-[var(--radius-sm)] border border-line bg-white shadow-lift"
+          className="fixed inset-x-2 bottom-[calc(8px+env(safe-area-inset-bottom))] z-[70] mx-auto max-w-[920px] rounded-[var(--radius-sm)] border border-line bg-white shadow-lift sm:inset-x-3 sm:bottom-[calc(12px+env(safe-area-inset-bottom))]"
         >
-          <div className="flex flex-col gap-3 p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
-            <p className="text-[0.95rem] leading-relaxed text-[#2b2b2b]">
+          {/* Phones: a compact bottom bar (small text, one row of buttons). Larger screens: as before. */}
+          <div className="flex flex-col gap-2 px-3 py-2.5 sm:gap-3 sm:p-5 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
+            <p className="text-[0.78rem] leading-snug text-[#2b2b2b] sm:text-[0.95rem] sm:leading-relaxed">
               {t(
                 'האתר שומר בדפדפן רק את הבחירות שלכם. סרטונים מרשתות חברתיות נטענים רק באישורכם, כי הם עשויים לשמור עוגיות. אין באתר כלי מעקב או פרסום.',
                 'This site only saves your choices in your browser. Videos from social networks load only with your permission, because they may set cookies. There are no tracking or advertising tools on this site.'
               )}{' '}
-              <button type="button" onClick={() => openLegal('cookies')} className="inline-flex min-h-[44px] items-center font-bold text-ink underline underline-offset-4">
+              <button type="button" onClick={() => openLegal('cookies')} className="inline-flex min-h-[24px] items-center font-bold text-ink underline underline-offset-4 sm:min-h-[44px]">
                 {t('מדיניות העוגיות', 'Cookie policy')}
               </button>
             </p>
-            <div className="grid shrink-0 grid-cols-3 gap-2 sm:flex">
-              <button type="button" onClick={() => saveConsent(true)} className="btn btn-primary min-h-[44px] px-3 text-[0.95rem] sm:px-5">
+            <div className="grid shrink-0 grid-cols-3 gap-1.5 sm:flex sm:gap-2">
+              <button type="button" onClick={() => saveConsent(true)} className="btn btn-primary min-h-[40px] px-2 text-[0.85rem] sm:min-h-[44px] sm:px-5 sm:text-[0.95rem]">
                 {t('אישור הכל', 'Accept all')}
               </button>
-              <button type="button" onClick={() => saveConsent(false)} className="btn btn-ghost min-h-[44px] px-3 text-[0.95rem] sm:px-5">
+              <button type="button" onClick={() => saveConsent(false)} className="btn btn-ghost min-h-[40px] px-2 text-[0.85rem] sm:min-h-[44px] sm:px-5 sm:text-[0.95rem]">
                 {t('רק הכרחי', 'Necessary only')}
               </button>
-              <button type="button" onClick={openConsentSettings} className="btn btn-ghost min-h-[44px] px-3 text-[0.95rem] sm:px-5">
+              <button type="button" onClick={openConsentSettings} className="btn btn-ghost min-h-[40px] px-2 text-[0.85rem] sm:min-h-[44px] sm:px-5 sm:text-[0.95rem]">
                 {t('הגדרות', 'Settings')}
               </button>
             </div>

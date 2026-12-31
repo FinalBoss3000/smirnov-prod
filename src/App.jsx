@@ -5,6 +5,7 @@ import { WhatsAppIcon, whatsappLinkProps } from '@/components/brand';
 import Navbar from '@/components/sections/Navbar';
 import Hero from '@/components/sections/Hero';
 import About from '@/components/sections/About';
+import Founder from '@/components/sections/Founder';
 import Works from '@/components/sections/Works';
 import Testimonials from '@/components/sections/Testimonials';
 import Faq from '@/components/sections/Faq';
@@ -28,6 +29,7 @@ function Page() {
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
         <About />
+        <Founder />
         <Works />
         <Testimonials />
         <Faq />

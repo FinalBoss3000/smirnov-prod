@@ -1,0 +1,4 @@
+{
+  "//": "The site's public address, with https:// and no trailing slash. Changing it is the only step needed in the code when the domain changes: canonical, og:url, og:image, hreflang, sitemap.xml and robots.txt are all built from it. Empty = relative links only and no sitemap.",
+  "url": ""
+}
