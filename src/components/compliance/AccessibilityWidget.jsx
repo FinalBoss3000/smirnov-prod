@@ -35,7 +35,9 @@ export default function AccessibilityWidget() {
         type="button"
         onClick={() => setOpen(true)}
         data-lang-fade
-          className="fixed start-0 top-1/2 z-[60] flex h-12 w-11 -translate-y-1/2 items-center justify-center rounded-e-2xl bg-ink text-white shadow-lift transition-[width] duration-200 hover:w-14"
+          // Phones/tablets: a round 48px button in the bottom corner opposite WhatsApp (lifted above the
+          // cookie bar like it), so it never sits over body text. Wide screens: the tab on the side margin.
+          className="float-btn start-4 !h-12 !w-12 bg-ink text-white xl:!bottom-auto xl:start-0 xl:top-1/2 xl:!h-12 xl:!w-11 xl:-translate-y-1/2 xl:rounded-e-2xl xl:rounded-s-none xl:transition-[width] xl:duration-200 xl:hover:!w-14 xl:hover:-translate-y-1/2"
         aria-label={t('תפריט נגישות', 'Accessibility menu')}
         aria-haspopup="dialog"
         aria-expanded={open}
