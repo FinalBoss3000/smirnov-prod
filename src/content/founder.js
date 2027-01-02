@@ -26,15 +26,17 @@ export const FOUNDER = {
     en: { before: 'Nice to meet you,', mark: "I'm Dmitry" },
   },
 
-  // The founder's own words.
+  // Speaks to the client: their problem, what I bring, why they can trust me.
   bio: {
     he: [
-      'זה התחיל ממצלמת GoPro שאמא קנתה לי ומסרטונים שערכתי לעצמי ליוטיוב. משם המשכתי לעריכה עבור צלמי כדורסל, ואחר כך לעבודה עם בעלי עסקים.',
-      'ראיתי עסקים מצוינים שהסרטונים שלהם פשוט לא מראים כמה הם טובים. בשביל זה הקמתי את דאיימז פרודקשן.',
+      'אחרי שנים של יצירת ועריכת תוכן הבנתי מה עוצר את רוב העסקים מלצמוח: הם מצוינים במה שהם עושים, אבל הסרטונים שלהם לא מראים את זה.',
+      'הלקוחות שלכם מחליטים תוך שניות אם לעצור, לסמוך ולפנות. אני בונה את הסרטונים ואת עמוד האינסטגרם שלכם כך שההחלטה הזאת תהיה לטובתכם.',
+      'עבדתי עם מאמני כושר, יוצרי קורסים ועסקי שירות, ואני יודע מה הופך צופה ללקוח.',
     ],
     en: [
-      'It started with a GoPro my mom bought me and the videos I edited for my own YouTube channel. From there I went on to edit for basketball photographers, and then to work with business owners.',
-      "I kept seeing great businesses whose videos simply didn't show how good they are. That's why I started deymzzz prod.",
+      "After years of creating and editing content, I realised what stops most businesses from growing: they're great at what they do, but their videos don't show it.",
+      'Your customers decide in seconds whether to stop, trust you and get in touch. I build your videos and your Instagram page so that decision goes your way.',
+      "I've worked with fitness coaches, course creators and service businesses, and I know what turns a viewer into a customer.",
     ],
   },
 
